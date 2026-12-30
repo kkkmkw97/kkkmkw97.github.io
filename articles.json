@@ -1,62 +1,106 @@
 [
   {
     "id": "fibonacci-matrix",
-    "title": "矩陣快速冪與線性遞推關係",
+    "title": "Matrix Exponentiation and Linear Recurrences",
     "date": "2026-08-20",
-    "category": "算法",
+    "category": "Algorithms",
     "tags": [
-      "算法",
-      "线性代数",
-      "快速幂"
+      "Algorithms",
+      "Linear Algebra",
+      "Fast Exponentiation"
     ],
-    "summary": "利用矩陣乘法在 O(log n) 時間內求解斐波那契數列與高階線性遞推，並結合生成函數深入剖析。",
-    "url": "./markdown_reader.html?post=fibonacci-matrix",
+    "summary": "Solve Fibonacci-style and higher-order linear recurrences in O(log n) time with matrix exponentiation, then connect the result to generating functions.",
     "type": "markdown",
-    "source": "./markdown/fibonacci-matrix.md"
+    "file": "content/fibonacci-matrix.md",
+    "i18n": {
+      "ja": {
+        "title": "行列累乗と線形漸化式",
+        "category": "アルゴリズム",
+        "summary": "行列累乗でフィボナッチ数列や高次の線形漸化式を O(log n) で解き、生成関数との関係まで掘り下げます。"
+      },
+      "zh-TW": {
+        "title": "矩陣快速冪與線性遞迴關係",
+        "category": "演算法",
+        "summary": "利用矩陣乘法在 O(log n) 時間內求解費波那契數列與高階線性遞迴，並結合生成函數深入剖析。"
+      }
+    }
   },
   {
     "id": "generating-function",
-    "title": "Generating Function Learning Notes",
+    "title": "Generating Functions: From Recurrence to Closed Form",
     "date": "2026-07-12",
-    "category": "数学",
+    "category": "Mathematics",
     "tags": [
-      "数学",
-      "生成函数",
-      "递推数列"
+      "Mathematics",
+      "Generating Functions",
+      "Recurrences"
     ],
-    "summary": "利用生成函數由遞推式求通項公式，解析比內公式與母函數代數性質。",
-    "url": "./article/2026/generating_function_an.html",
-    "type": "html",
-    "source": "./article/2026/generating_function_an.html"
+    "summary": "Use generating functions to derive a closed form from a recurrence, with partial fractions and an algebraic tour of the Binet formula.",
+    "type": "markdown",
+    "file": "content/generating-function.md",
+    "i18n": {
+      "ja": {
+        "title": "生成関数：漸化式から閉形式へ",
+        "category": "数学",
+        "summary": "生成関数を使って漸化式から閉形式を導き、部分分数分解とビネの公式を代数的に眺めます。"
+      },
+      "zh-TW": {
+        "title": "生成函數：從遞迴到封閉形式",
+        "category": "數學",
+        "summary": "利用生成函數由遞迴式求封閉形式，並以部分分式分解解析比內公式。"
+      }
+    }
   },
   {
     "id": "cpp-memory",
-    "title": "C++ 現代內存管理與指針機制",
+    "title": "Modern C++ Memory Management and Smart Pointers",
     "date": "2026-03-14",
-    "category": "计算机",
+    "category": "Computer Science",
     "tags": [
-      "计算机",
       "C++",
-      "内存管理"
+      "Memory Management",
+      "RAII"
     ],
-    "summary": "深入探討 C++11 以後的智能指針 (unique_ptr, shared_ptr)、RAII 原則與虛擬內存映射機制。",
-    "url": "./markdown_reader.html?post=cpp-memory",
+    "summary": "A closer look at C++11 smart pointers (unique_ptr, shared_ptr, weak_ptr), the RAII principle, and why contiguous memory matters in algorithm code.",
     "type": "markdown",
-    "source": "./markdown/cpp-memory.md"
+    "file": "content/cpp-memory.md",
+    "i18n": {
+      "ja": {
+        "title": "現代 C++ のメモリ管理とスマートポインタ",
+        "category": "コンピュータ",
+        "summary": "C++11 のスマートポインタ (unique_ptr, shared_ptr, weak_ptr) と RAII 原則、そしてアルゴリズムコードで連続メモリが効く理由を解説します。"
+      },
+      "zh-TW": {
+        "title": "現代 C++ 記憶體管理與智慧指標",
+        "category": "電腦",
+        "summary": "深入探討 C++11 以後的智慧指標（unique_ptr、shared_ptr、weak_ptr）、RAII 原則，以及演算法程式碼中連續記憶體的重要性。"
+      }
+    }
   },
   {
-    "id": "sample-markdown",
-    "title": "Markdown Reader 使用與格式指南",
+    "id": "markdown-guide",
+    "title": "Writing Articles in Markdown",
     "date": "2026-01-01",
-    "category": "生活",
+    "category": "Notes",
     "tags": [
-      "指南",
+      "Guide",
       "Markdown",
-      "博客"
+      "MathJax"
     ],
-    "summary": "介紹本博客 Markdown 閱讀器的代碼高亮、數學公式支持與文章間超鏈接語法。",
-    "url": "./markdown_reader.html?post=sample-markdown",
+    "summary": "How articles on this site are written: front matter, headings, code blocks, LaTeX formulas and links between articles.",
     "type": "markdown",
-    "source": "./markdown/sample.md"
+    "file": "content/markdown-guide.md",
+    "i18n": {
+      "ja": {
+        "title": "Markdown で記事を書く",
+        "category": "ノート",
+        "summary": "このサイトの記事の書き方：フロントマター、見出し、コードブロック、LaTeX 数式、記事間リンク。"
+      },
+      "zh-TW": {
+        "title": "用 Markdown 撰寫文章",
+        "category": "筆記",
+        "summary": "本站文章的撰寫方式：Front Matter、標題、程式碼區塊、LaTeX 公式與文章間連結。"
+      }
+    }
   }
 ]

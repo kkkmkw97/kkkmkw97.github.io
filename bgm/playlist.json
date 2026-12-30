@@ -1,0 +1,8 @@
+{
+  "_comment": "YouTube playlist played by the home-page BGM player. 'url' can be a music.youtube.com album (browse/MPREb_...) or playlist URL; 'playlistId' is what the embedded player needs (OLAK5uy_... / PL... / RDCLAK5uy_...). If playlistId is missing, the local server resolves it once and fills it in.",
+  "url": "https://music.youtube.com/browse/MPREb_PgFeVgheDb5",
+  "playlistId": "OLAK5uy_lMk838dRXeQ56_FjjFrR3FVfpt1rOZ9PU",
+  "title": "魚の夜夢の夜",
+  "autoplay": true
+}
+

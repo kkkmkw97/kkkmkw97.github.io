@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>†*:.｡. Site Map [サイトマップ] .｡.:*† 2scomplement's Sanctuary</title>
-<link rel="icon" href="./vectorImages/2scompliment-blog-icon.svg" type="image/x-icon" />
+<title data-i18n="title.sitemap">†*:.｡. Site Map .｡.:*† kkkmkw97's Sanctuary</title>
+<link rel="icon" href="./vectorImages/kkkmkw97-blog-icon.svg" type="image/x-icon" />
 <link rel="stylesheet" href="./css/style.css">
-<script src="./js/script.js"></script>
+<script src="./js/i18n.js"></script>
+<script src="./js/app.js"></script>
 </head>
 
 <body>
@@ -16,37 +17,39 @@
 
 <!-- 頂部跑馬燈 -->
 <div class="marquee-top">
-    <marquee behavior="scroll" direction="left" scrollamount="4">
-        ★*ﾟ*☆*ﾟ*★ サイトマップ • 全ページ案内 • 迷子にならないでね ☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★
-    </marquee>
+    <marquee behavior="scroll" direction="left" scrollamount="4" data-i18n="marquee.main">★*ﾟ*☆*ﾟ*★ Welcome to kkkmkw97's personal web sanctuary! Since 2008.03.14 ★ NOW: discrete mathematics & competitive programming ★ No recurrence is unsolvable… ☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★</marquee>
 </div>
 <div class="marquee-sub">
-    <marquee behavior="scroll" direction="right" scrollamount="3">
-        [SYSTEM NOTICE] 最終更新：<span id="currentDate">----.--.--</span> • RSS 配信中 • Apache HTTP Server 托管
-    </marquee>
+    <marquee behavior="scroll" direction="right" scrollamount="3" data-i18n="marquee.sub" data-i18n-params='{"server":"Static (GitHub Pages)"}'>[SYSTEM NOTICE] Hosted on Static (GitHub Pages)</marquee>
 </div>
 
 <!-- 頂部導航條 -->
 <div class="retro-nav-container">
-    <a href="./index.html" class="retro-nav-link">[ HOME (首頁) ]</a>
+    <a href="./index.html" class="retro-nav-link" data-i18n="nav.home">[ HOME ]</a>
     <span class="nav-sep">|</span>
-    <a href="./article/article_nav.html" class="retro-nav-link">[ ARTICLES (文章引導) ]</a>
+    <a href="./articles.html" class="retro-nav-link" data-i18n="nav.articles">[ ARTICLES ]</a>
     <span class="nav-sep">|</span>
-    <a href="./markdown_reader.html" class="retro-nav-link">[ MARKDOWN READER ]</a>
+    <a href="./article.html" class="retro-nav-link" data-i18n="nav.markdown">[ MARKDOWN READER ]</a>
     <span class="nav-sep">|</span>
-    <a href="./about/about.html" class="retro-nav-link">[ ABOUT ME (自己紹介) ]</a>
+    <a href="./about.html" class="retro-nav-link" data-i18n="nav.about">[ ABOUT ME ]</a>
     <span class="nav-sep">|</span>
-    <a href="./contact/contact.html" class="retro-nav-link">[ CONTACT (連絡板) ]</a>
+    <a href="./contact.html" class="retro-nav-link" data-i18n="nav.contact">[ CONTACT ]</a>
     <span class="nav-sep">|</span>
-    <a href="./autouploader.html" class="retro-nav-link">[ ADMIN STUDIO (管理室) ]</a>
+    <a href="./links.html" class="retro-nav-link" data-i18n="nav.links">[ LINKS ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./admin.html" class="retro-nav-link" data-i18n="nav.admin">[ ADMIN STUDIO ]</a>
+    <span class="lang-switch" role="group" aria-label="Language">
+        <span class="lang-switch__label" data-i18n="lang.label">LANG:</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+    </span>
 </div>
 
 <div class="main-wrapper-narrow">
     <div class="header-box">
-        <h1 class="header-title">★ Site Map [サイトマップ] ★</h1>
-        <p class="header-desc">
-            この電脳結界の全ページを案内します ✦
-        </p>
+        <h1 class="header-title" data-i18n="sitemap.title">★ Site Map ★</h1>
+        <p class="header-desc" data-i18n="sitemap.desc">A guide to every page of this sanctuary ✦</p>
     </div>
 
     <table class="layout-table" style="width: 100%; margin: 0;" border="0" cellpadding="0" cellspacing="0">
@@ -54,30 +57,16 @@
             <!-- 左欄：主要頁面 -->
             <td width="50%" valign="top" style="padding-right: 8px;">
                 <div class="section-box">
-                    <div class="section-header">■ メインページ [Main Pages]</div>
+                    <div class="section-header" data-i18n="sitemap.main.header">■ Main pages</div>
                     <div class="section-body">
-                        <ul class="news-list">
-                            <li><a href="./index.html">HOME (首頁)</a> — 最新日誌、分類篩選、BGM 播放器、訪客計數器</li>
-                            <li><a href="./article/article_nav.html">ARTICLES (文章引導)</a> — 分類別文章導航</li>
-                            <li><a href="./posts/posts.html">POSTS ARCHIVE (日誌倉庫)</a> — 按年份歸檔的全部文章</li>
-                            <li><a href="./markdown_reader.html">MARKDOWN READER</a> — Markdown 文章閱讀器</li>
-                            <li><a href="./about/about.html">ABOUT ME (自己紹介)</a> — 管理人資料與 30 問</li>
-                            <li><a href="./contact/contact.html">CONTACT (連絡板)</a> — 聯繫方式與訪客留言板</li>
-                            <li><a href="./links.html">LINKS (リンク集)</a> — 推薦連結與相互鏈接</li>
-                            <li><a href="./autouploader.html">ADMIN STUDIO (管理室)</a> — 文章發布與索引管理</li>
-                        </ul>
+                        <ul class="news-list" id="mainPages"></ul>
                     </div>
                 </div>
 
                 <div class="section-box">
-                    <div class="section-header">■ フィード＆データ [Feeds & Data]</div>
+                    <div class="section-header" data-i18n="sitemap.feeds.header">■ Feeds & data</div>
                     <div class="section-body">
-                        <ul class="news-list">
-                            <li><a href="./rss.xml">RSS 2.0 Feed</a> — 訂閱最新文章</li>
-                            <li><a href="./articles.json">articles.json</a> — 文章索引數據</li>
-                            <li><a href="./counter.php">counter.php</a> — 訪客計數器 API</li>
-                            <li><a href="./guestbook.php">guestbook.php</a> — 留言板 API</li>
-                        </ul>
+                        <ul class="news-list" id="feedsList"></ul>
                     </div>
                 </div>
             </td>
@@ -85,31 +74,25 @@
             <!-- 右欄：文章分類與索引 -->
             <td width="50%" valign="top" style="padding-left: 8px;">
                 <div class="section-box">
-                    <div class="section-header">■ 記事分類 [Categories]</div>
+                    <div class="section-header" data-i18n="sitemap.categories.header">■ Categories</div>
                     <div class="section-body">
-                        <div id="categoryList">
-                            <p style="color: #ff8ad6; text-align: center;">正在加載分類數據...</p>
-                        </div>
+                        <div id="categoryList"><p style="color: #ff8ad6; text-align: center;" data-i18n="sitemap.loading">Loading…</p></div>
                     </div>
                 </div>
 
                 <div class="section-box">
-                    <div class="section-header">■ 最新記事 [Latest Posts]</div>
-                    <div class="section-body">
-                        <div id="latestPosts">
-                            <p style="color: #ff8ad6; text-align: center;">正在加載最新文章...</p>
-                        </div>
-                    </div>
+                    <div class="section-header" data-i18n="sitemap.latest.header">■ Latest posts</div>
+                    <div class="section-body" id="latestPosts"><p style="color: #ff8ad6; text-align: center;" data-i18n="sitemap.loading">Loading…</p></div>
                 </div>
 
                 <div class="section-box">
-                    <div class="section-header">■ サイト情報 [Site Info]</div>
+                    <div class="section-header" data-i18n="sitemap.info.header">■ Site info</div>
                     <div class="section-body" style="font-size: 12px; line-height: 1.8;">
-                        <p><b>サイト名：</b>2's Complement Web Sanctuary</p>
-                        <p><b>管理人：</b>二補數 (2scomplement / 2scotoyoumu)</p>
-                        <p><b>開設日：</b>2008.03.14</p>
-                        <p><b>推奱環境：</b>Internet Explorer 6.0 / 1024x768</p>
-                        <p><b>サーバ：</b>Apache HTTP Server + PHP</p>
+                        <p><b data-i18n="sitemap.info.name">Site:</b> <span data-i18n="sitemap.info.nameValue">kkkmkw97's Web Sanctuary</span></p>
+                        <p><b data-i18n="sitemap.info.admin">Webmaster:</b> <span data-i18n="sitemap.info.adminValue">kkkmkw97</span></p>
+                        <p><b data-i18n="sitemap.info.since">Opened:</b> <span data-i18n="sitemap.info.sinceValue">2008.03.14</span></p>
+                        <p><b data-i18n="sitemap.info.langs">Languages:</b> <span data-i18n="sitemap.info.langsValue">English · 日本語 · 繁體中文</span></p>
+                        <p><b data-i18n="sitemap.info.server">Server:</b> <span data-i18n="sitemap.info.serverValue" data-i18n-params='{"server":"Static (GitHub Pages)"}'>Static (GitHub Pages)</span></p>
                     </div>
                 </div>
             </td>
@@ -117,52 +100,64 @@
     </table>
 </div>
 
+<!-- 底部 Footer -->
 <div class="retro-footer">
-    <p class="footer-quote">† どのページも、あなたを待っている †</p>
-    <p>✦ Best viewed with Internet Explorer 6.0 at 1024x768 resolution • Hosted on Apache HTTP Server ✦</p>
-    <p>Copyright (c) 2008-2026 2scomplement's Secret Diary. All rights reserved.</p>
+    <p class="footer-quote" data-i18n="footer.quote">† Waiting for you at the boundary between darkness and mathematics. Reality is just a bad trip †</p>
+    <p data-i18n="footer.server" data-i18n-params='{"server":"Static (GitHub Pages)"}'>✦ Best viewed with Internet Explorer 6.0 at 1024x768 resolution • Hosted on Static (GitHub Pages) ✦</p>
+    <p data-i18n="footer.copyright">Copyright (c) 2008-2026 kkkmkw97's Secret Diary. All rights reserved.</p>
     <div class="footer-links" style="margin-top: 8px;">
-        <a href="./sitemap.html">SiteMap</a> |
-        <a href="./links.html">Links</a> |
-        <a href="./rss.xml">RSS</a> |
-        <a href="https://t.me/2scomplementblog">Telegram</a> |
-        <a href="./autouploader.html">管理室 (Studio)</a>
+        <a href="./sitemap.html" data-i18n="footer.sitemap">SiteMap</a> |
+        <a href="./links.html" data-i18n="footer.links">Links</a> |
+        <a href="./rss.xml" data-i18n="footer.rss">RSS</a> |
+        <a href="./contact.html" data-i18n="footer.contact">Guestbook</a> |
+        <a href="https://github.com/kkkmkw97" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a> |
+        <a href="./admin.html" data-i18n="footer.admin">Admin Studio</a>
     </div>
 </div>
-
 <script>
-async function loadSitemapData() {
-    try {
-        const res = await fetch('./articles.json');
-        const articles = await res.json();
+(function () {
+    'use strict';
+    const { t, escapeHtml, loadArticles, localize, onRelocalize } = window.App;
 
-        // Categories
-        const counts = {};
-        articles.forEach(a => counts[a.category] = (counts[a.category] || 0) + 1);
-        const catList = Object.entries(counts)
-            .sort((a, b) => b[1] - a[1])
-            .map(([cat, count]) => `
-                <a href="./index.html?category=${encodeURIComponent(cat)}" class="category-tag" style="margin-bottom: 6px;">
-                    ♡ ${cat} (${count})
-                </a>
-            `).join('');
-        document.getElementById('categoryList').innerHTML = catList || '<p>暫無分類</p>';
-
-        // Latest posts
-        const latest = articles.slice(0, 8).map(a => `
-            <div style="margin-bottom: 8px; border-bottom: 1px dotted #330033; padding-bottom: 6px;">
-                <a href="${a.url}" style="font-weight: bold;">◆ ${a.title}</a>
-                <span style="font-size: 11px; color: #c9a0dc; margin-left: 6px;">[${a.category}] ${a.date}</span>
-            </div>
-        `).join('');
-        document.getElementById('latestPosts').innerHTML = latest || '<p>暫無文章</p>';
-    } catch (e) {
-        document.getElementById('categoryList').innerHTML = '<p style="color:#ff3385;">無法讀取文章數據</p>';
-        document.getElementById('latestPosts').innerHTML = '<p style="color:#ff3385;">無法讀取文章數據</p>';
+    function renderStatic() {
+        const navLabels = { home: 'nav.home', articles: 'nav.articles', reader: 'nav.markdown', about: 'nav.about', contact: 'nav.contact', links: 'nav.links', admin: 'nav.admin' };
+        document.getElementById('mainPages').innerHTML = (t('sitemap.main') || []).map(p =>
+            `<li><a href="${escapeHtml(p.href)}">${escapeHtml(t(navLabels[p.key]))}</a> — ${escapeHtml(t('sitemap.mainDesc.' + p.key))}</li>`).join('');
+        document.getElementById('feedsList').innerHTML = (t('sitemap.feeds') || []).map(f =>
+            `<li><a href="${escapeHtml(f.href)}">${escapeHtml(f.name)}</a> — ${escapeHtml(f.desc)}</li>`).join('');
     }
-}
 
-loadSitemapData();
+    async function renderDynamic() {
+        const articles = (await loadArticles()).map(localize);
+        const counts = new Map();
+        articles.forEach(a => counts.set(a.category, (counts.get(a.category) || 0) + 1));
+        document.getElementById('categoryList').innerHTML = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).map(([cat, n]) =>
+            `<a href="articles.html?category=${encodeURIComponent(cat)}" class="category-tag" style="margin-bottom: 4px;">♡ ${escapeHtml(cat)} (${n})</a>`).join('')
+            || `<p class="muted">${escapeHtml(t('sitemap.empty'))}</p>`;
+
+        document.getElementById('latestPosts').innerHTML = articles.slice(0, 8).map(a => `
+            <div style="margin-bottom: 8px; border-bottom: 1px dotted #330033; padding-bottom: 6px;">
+                <a href="${escapeHtml(a.url)}" style="font-weight: bold;">◆ ${escapeHtml(a.title)}</a>
+                <span style="font-size: 11px; color: #c9a0dc; margin-left: 6px;">[${escapeHtml(a.category)}] ${escapeHtml(a.date)}</span>
+            </div>`).join('') || `<p class="muted">${escapeHtml(t('sitemap.empty'))}</p>`;
+
+        const newest = articles[0];
+        if (newest) {
+            const el = document.querySelector('[data-i18n="sitemap.updated"]');
+            if (el) {
+                const params = { date: newest.date };
+                el.setAttribute('data-i18n-params', JSON.stringify(params));
+                el.textContent = t('sitemap.updated', params);
+            }
+        }
+    }
+
+    renderStatic();
+    renderDynamic().catch(() => {
+        document.getElementById('latestPosts').innerHTML = `<p style="color:#ff3385;">${escapeHtml(t('sitemap.error'))}</p>`;
+    });
+    onRelocalize(() => { renderStatic(); renderDynamic().catch(() => {}); });
+})();
 </script>
 
 </body>

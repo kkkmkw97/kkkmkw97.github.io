@@ -1,6 +1,6 @@
 /* ==========================================================================
-   2's Complement Web Sanctuary - Shared Retro Web 1.0 / Gothic-Shojo Styles
-   Apache-ready, desktop-first, fixed-width layout with kawaii decorations.
+   kkkmkw97's Web Sanctuary - Shared Retro Web 1.0 / Gothic-Shojo Styles
+   Apache-ready, desktop-first, fixed-width table layout with kawaii decorations.
    ========================================================================== */
 
 /* -------------------- Base & Reset -------------------- */
@@ -37,6 +37,10 @@ a {
 a:hover {
     color: #ffffff;
     background-color: #330033;
+}
+
+img {
+    max-width: 100%;
 }
 
 ::selection {
@@ -106,6 +110,37 @@ a:hover {
     color: #ff3385;
     font-weight: normal;
     margin: 0 4px;
+}
+
+/* Language switcher (sits inside the nav bar, same retro button look) */
+.lang-switch {
+    display: inline-block;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.lang-switch__label {
+    color: #bb99cc;
+    font-size: 11px;
+    font-weight: bold;
+    margin-right: 4px;
+}
+
+.lang-btn {
+    background: #1f002b;
+    border: 1px solid #ff3385;
+    color: #ffd8f2;
+    padding: 2px 7px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: bold;
+    margin: 0 1px;
+}
+
+.lang-btn:hover,
+.lang-btn.active {
+    background: #ff3385;
+    color: #000000;
 }
 
 /* -------------------- Layout -------------------- */
@@ -297,6 +332,18 @@ a:hover {
     background-color: #004422;
 }
 
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: #ff8ad6;
+}
+
+.status-line {
+    text-align: center;
+    padding: 25px;
+    color: #ff8ad6;
+}
+
 /* -------------------- Profile Table -------------------- */
 .profile-table {
     width: 100%;
@@ -321,11 +368,26 @@ a:hover {
     white-space: nowrap;
 }
 
+/* Sidebar profile variant (compact, no outer borders) */
+.widget-body .profile-table {
+    font-size: 12px;
+}
+
+.widget-body .profile-table th,
+.widget-body .profile-table td {
+    border: none;
+    padding: 2px 4px;
+}
+
+.widget-body .profile-table .lbl {
+    width: 65px;
+}
+
 .profile-avatar,
 .avatar-frame {
     width: 100px;
     height: 100px;
-    border: 2px solid #ff3385;
+    border: 1px solid #ff3385;
     display: block;
     margin: 0 auto 8px auto;
     object-fit: cover;
@@ -363,7 +425,111 @@ a:hover {
     margin-top: 4px;
 }
 
-/* -------------------- Badges -------------------- */
+/* -------------------- BGM Player (Winamp style) -------------------- */
+.winamp-box {
+    background: #1a1a24;
+    border: 2px outset #888899;
+    padding: 8px;
+}
+
+.winamp-screen {
+    background: #001100;
+    border: 1px inset #444444;
+    color: #7dffbf;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    padding: 4px 6px;
+    margin-bottom: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.winamp-cd-row {
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.winamp-cd-img {
+    width: 38px;
+    height: 38px;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+.winamp-time {
+    display: inline-block;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #ffff00;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.winamp-btns {
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.winamp-btn {
+    background: #333344;
+    border: 1px outset #aaaaaa;
+    color: #ffffff;
+    font-size: 11px;
+    padding: 3px 6px;
+    margin: 0 1px;
+}
+
+.winamp-btn:active {
+    border-style: inset;
+}
+
+.winamp-select {
+    width: 100%;
+    background: #000000;
+    border: 1px solid #7dffbf;
+    color: #7dffbf;
+    font-size: 11px;
+    padding: 3px;
+    margin-bottom: 6px;
+    font-family: inherit;
+}
+
+/* Embedded YouTube playlist (shown only while the YouTube source is active) */
+.winamp-yt {
+    width: 100%;
+    height: 200px;
+    background: #000000;
+    border: 1px inset #444444;
+    margin-bottom: 6px;
+}
+
+.winamp-yt iframe {
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: 0;
+}
+
+.winamp-input-row {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.winamp-input-row input[type="text"] {
+    width: 100%;
+    background: #000;
+    border: 1px solid #b266ff;
+    color: #ffd8f2;
+    padding: 2px 4px;
+    font-size: 11px;
+}
+
+.winamp-vol-slider {
+    width: 60px;
+    vertical-align: middle;
+}
+
+/* -------------------- Badges (88x31) -------------------- */
 .badges-table {
     width: 100%;
     text-align: center;
@@ -381,6 +547,7 @@ a:hover {
 
 /* -------------------- Forms -------------------- */
 input[type="text"],
+input[type="password"],
 input[type="email"],
 input[type="date"],
 input[type="url"],
@@ -393,6 +560,12 @@ textarea {
     padding: 5px 8px;
     font-family: inherit;
     font-size: 12px;
+}
+
+input[type="file"] {
+    width: 100%;
+    font-size: 11px;
+    color: #ffd8f2;
 }
 
 input:focus,
@@ -417,6 +590,10 @@ textarea:focus {
     color: #000000;
 }
 
+.btn-retro:disabled {
+    opacity: 0.5;
+}
+
 .btn-retro-secondary {
     background: #1f002b;
     color: #ffd8f2;
@@ -430,6 +607,26 @@ textarea:focus {
 .btn-retro-secondary:hover {
     background: #ff3385;
     color: #000000;
+}
+
+.btn-retro-danger {
+    background: #2a0011;
+    color: #ff3385;
+    border: 1px solid #ff3385;
+    padding: 2px 8px;
+    font-weight: bold;
+    font-size: 11px;
+    font-family: inherit;
+}
+
+.btn-retro-danger:hover {
+    background: #ff3385;
+    color: #000000;
+}
+
+.btn-retro-small {
+    padding: 2px 8px;
+    font-size: 11px;
 }
 
 /* -------------------- News / Updates -------------------- */
@@ -464,14 +661,40 @@ textarea:focus {
     font-size: 9px;
     position: absolute;
     left: 0;
+    top: 0;
     color: #ff3385;
 }
 
-/* -------------------- Article Markdown Body -------------------- */
+/* -------------------- Article / Markdown Body -------------------- */
+.article-paper {
+    border-width: 2px;
+    padding: 25px 20px;
+}
+
+.article-header-meta {
+    border-bottom: 1px dashed #b266ff;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.article-title {
+    font-size: 22px;
+    color: #ff8ad6;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.meta-badges {
+    font-size: 11px;
+    color: #c9a0dc;
+}
+
 .markdown-body,
 .article-body {
     line-height: 1.8;
     color: #ffd8f2;
+    overflow-wrap: anywhere;
 }
 
 .markdown-body h1,
@@ -572,7 +795,28 @@ textarea:focus {
     margin-bottom: 14px;
 }
 
-/* -------------------- Post Navigation -------------------- */
+.markdown-body a {
+    color: #7dffbf;
+}
+
+.markdown-body a:hover {
+    color: #ffffff;
+    background-color: #004422;
+}
+
+.markdown-body img {
+    border: 1px solid #b266ff;
+    display: block;
+    margin: 10px auto;
+}
+
+.markdown-body hr {
+    border: none;
+    border-top: 1px dashed #b266ff;
+    margin: 20px 0;
+}
+
+/* -------------------- Post Navigation (Table) -------------------- */
 .post-navigation-table {
     width: 100%;
     margin-top: 30px;
@@ -593,6 +837,10 @@ textarea:focus {
 .nav-card:hover {
     background: #1a0026;
     border-color: #ff3385;
+}
+
+.nav-card--muted {
+    opacity: 0.35;
 }
 
 .nav-label {
@@ -640,8 +888,59 @@ textarea:focus {
     content: "★";
     position: absolute;
     left: 0;
+    top: 0;
     color: #ff3385;
     font-size: 10px;
+}
+
+/* -------------------- About page tables -------------------- */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.history-table td {
+    padding: 5px 8px;
+    border-bottom: 1px dotted #330033;
+}
+
+.history-date {
+    color: #ffff00;
+    font-weight: bold;
+    width: 110px;
+    white-space: nowrap;
+}
+
+/* -------------------- Contact page -------------------- */
+.contact-grid {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.contact-grid td {
+    vertical-align: top;
+    padding: 8px;
+}
+
+.contact-icon {
+    color: #ff3385;
+    font-weight: bold;
+    width: 80px;
+    white-space: nowrap;
+}
+
+.kakiko-table td {
+    padding: 4px 6px;
+    vertical-align: top;
+}
+
+.kakiko-label {
+    color: #ff8ad6;
+    font-weight: bold;
+    font-size: 12px;
+    width: 80px;
+    white-space: nowrap;
 }
 
 /* -------------------- Guestbook -------------------- */
@@ -668,10 +967,237 @@ textarea:focus {
     padding-bottom: 4px;
 }
 
+.guestbook-entry-header .gb-date {
+    float: right;
+    color: #c9a0dc;
+    font-weight: normal;
+}
+
 .guestbook-entry-body {
     font-size: 13px;
     color: #ffd8f2;
     line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* -------------------- Admin Studio (Blog Studio) -------------------- */
+.login-box {
+    width: 420px;
+    margin: 20px auto;
+}
+
+.tabs-bar {
+    border-bottom: 2px solid #ff3385;
+    margin-bottom: 15px;
+    padding-bottom: 0;
+}
+
+.tab-btn {
+    background: #1f002b;
+    border: 1px solid #ff3385;
+    border-bottom: none;
+    color: #ffd8f2;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: bold;
+    margin-right: 4px;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background: #ff3385;
+    color: #000000;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.admin-card h2 {
+    color: #ff8ad6;
+    font-size: 15px;
+    border-bottom: 1px dashed #b266ff;
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+}
+
+.editor-table,
+.form-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.editor-table td,
+.form-table td {
+    padding: 6px;
+    vertical-align: top;
+}
+
+.editor-preview-box {
+    background: #000000;
+    border: 1px solid #b266ff;
+    padding: 10px;
+    height: 360px;
+    overflow-y: auto;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.editor-preview-box h1, .editor-preview-box h2, .editor-preview-box h3 {
+    color: #ff8ad6;
+    margin: 8px 0;
+}
+
+.editor-preview-box pre {
+    background: #110018;
+    border: 1px solid #b266ff;
+    padding: 8px;
+    color: #7dffbf;
+}
+
+.form-label {
+    color: #ff8ad6;
+    font-weight: bold;
+    font-size: 12px;
+    white-space: nowrap;
+    width: 150px;
+}
+
+.form-hint {
+    font-size: 10px;
+    color: #bb99cc;
+    margin-top: 2px;
+}
+
+.link-helper-box {
+    background: #0a0010;
+    border: 1px dashed #b266ff;
+    padding: 8px 12px;
+    margin: 10px 0 15px 0;
+}
+
+.fieldset-lang {
+    border: 1px dashed #b266ff;
+    padding: 8px 10px;
+    margin: 10px 0;
+}
+
+.fieldset-lang legend {
+    color: #7dffbf;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+.article-item {
+    background: #0a0010;
+    border: 1px solid #330033;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.article-item-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ff8ad6;
+    margin-bottom: 4px;
+}
+
+.article-item-meta {
+    font-size: 11px;
+    color: #c9a0dc;
+    margin-bottom: 6px;
+}
+
+.article-item-actions {
+    text-align: right;
+    margin-top: 8px;
+}
+
+.article-item-actions a,
+.article-item-actions button {
+    margin-left: 8px;
+}
+
+.status-msg {
+    position: fixed;
+    top: 40px;
+    right: 20px;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 12px;
+    z-index: 10000;
+    display: none;
+    border: 1px solid #ff3385;
+    max-width: 360px;
+    background: #12001c;
+}
+
+.status-success {
+    background: #002211;
+    color: #7dffbf;
+    border-color: #7dffbf;
+}
+
+.status-error {
+    background: #2a0011;
+    color: #ff3385;
+    border-color: #ff3385;
+}
+
+.mode-notice {
+    background: #1f002b;
+    border: 1px dashed #7dffbf;
+    color: #7dffbf;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mode-notice.warn {
+    border-color: #ffcc00;
+    color: #ffcc00;
+    background: #2a1a00;
+}
+
+/* -------------------- 404 -------------------- */
+.error-code {
+    font-family: 'Courier New', monospace;
+    font-size: 72px;
+    color: #ff3385;
+    text-shadow: 0 0 10px #ff3385;
+    font-weight: bold;
+    letter-spacing: 8px;
+}
+
+.error-sub {
+    font-size: 14px;
+    color: #ff8ad6;
+    margin: 10px 0 20px 0;
+}
+
+.konsole {
+    background: #000000;
+    border: 1px solid #7dffbf;
+    color: #7dffbf;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    padding: 12px;
+    margin: 15px auto;
+    width: 420px;
+    text-align: left;
+}
+
+.konsole-line {
+    margin: 2px 0;
+    overflow-wrap: anywhere;
 }
 
 /* -------------------- Footer -------------------- */
@@ -696,6 +1222,19 @@ textarea:focus {
     color: #ff8ad6;
     margin: 0 6px;
     text-decoration: underline;
+}
+
+/* -------------------- Fortune -------------------- */
+.fortune-rank {
+    font-size: 18px;
+    color: #ff3385;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.fortune-advice {
+    color: #c9a0dc;
+    font-size: 11px;
 }
 
 /* -------------------- Animations -------------------- */
@@ -735,8 +1274,10 @@ textarea:focus {
 .accent { color: #ff3385; }
 .secondary { color: #7dffbf; }
 .muted { color: #bb99cc; }
-.border-dashed { border-style: dashed; }
-.border-dotted { border-style: dotted; }
+.hidden { display: none !important; }
+.mt-10 { margin-top: 10px; }
+.mt-15 { margin-top: 15px; }
+.mb-10 { margin-bottom: 10px; }
 
 /* -------------------- Responsive -------------------- */
 @media (max-width: 1000px) {
@@ -754,5 +1295,8 @@ textarea:focus {
     .retro-nav-link {
         font-size: 12px;
         padding: 2px 4px;
+    }
+    .konsole {
+        width: 95%;
     }
 }

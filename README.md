@@ -1,129 +1,117 @@
-# ✞ 2's Complement Web Sanctuary ✞
+# kkkmkw97's Web Sanctuary
 
-個人學術與工程技術博客，主打 Web 1.0 / 2000 年代日本個人網站風格的哥特少女主題。
+Personal web sanctuary in a 2008 Web 1.0 style — discrete mathematics, algorithms and C++ notes.
+Default language is **English**, with **日本語** and **繁體中文** available from the language switcher in the top bar.
 
-> 「感情は二進数、恋は未定義動作。」
-
-## 📦 版本存檔
-
-- **`archive/v1/`**：網站改造前的穩定版本存檔，可隨時回滾。
-- **`v2/`**：基於 v1 的 Web 1.0 藝術升級版，背景改為 Tenor 像素 GIF 多重堆疊平鋪，首頁加入更多動態 GIF 裝飾。
-
-## 🌸 核心功能
-
-- **Apache + PHP 原生支持**：訪客計數器 (`counter.php`)、留言板 (`guestbook.php`)。
-- **Markdown 閱讀器**：`markdown_reader.html`（Marked.js + MathJax 3）。
-- **文章分類與搜索**：首頁、`article_nav.html`、`posts/posts.html` 均支持分類篩選與即時搜索。
-- **BGM 播放器**：首頁內置 8-bit 合成器，支持本地音頻/MIDI 上傳與遠程 URL。
-- **訪客留言板**：`contact/contact.html` 提供 PHP 留言板，Apache 環境下自動啟用。
-- **管理後台**：`autouploader.html` 支持 Node.js 後端在線發布，純 Apache 環境下提供手動編輯模式。
-- **站點地圖與 RSS**：`sitemap.html`、`rss.xml`。
-
-## 🐍 本地快速啟動
-
-項目根目錄提供了 `serve.py`，會自動檢測環境並啟動最合適的本地服務器：
+## Run locally (Python + Apache)
 
 ```bash
-python serve.py              # 自動選擇：首選 PHP，其次 Python 靜態服務器
-python serve.py --port 8080  # 指定端口
-python serve.py --static     # 強制使用 Python 靜態服務器（無 PHP 功能）
-python serve.py --node       # 啟動 Node.js 後端（server.js）
-python serve.py --no-browser # 不自動打開瀏覽器
+python serve.py                 # http://127.0.0.1:8080
+python serve.py --port 9000     # different port
+python serve.py --no-apache     # force the pure-Python server
+python serve.py --no-browser    # do not open a browser
+python serve.py --set-password  # (re)set the administrator password
 ```
 
-- PHP 模式：完整支持計數器、留言板、BGM 文件夾掃描。
-- Python 靜態模式：僅用於預覽頁面，PHP 功能不可用。
-- Node 模式：啟動 `server.js`，支持在線發布/上傳/刪除（`PORT` 環境變量已生效）。
+The launcher works in two modes:
 
-## 🚀 Apache 部署
+| Mode | When | What happens |
+|------|------|--------------|
+| **Apache + Python** | an `httpd` binary is found (`--apache PATH`, `APACHE_HTTPD`, `PATH`, or common install dirs) | Apache serves the static site on `--port`; a generated `.server/httpd.conf` proxies `/api/*` to the Python backend on a private loopback port |
+| **Python only** | no Apache installed, or `--no-apache` | `api/server.py` serves both the site and `/api/*` |
 
-1. 將本倉庫所有文件上傳到 Apache 文檔根目錄（例如 `/var/www/html` 或 `htdocs`）。
-2. 確保已啟用 PHP 擴展（計數器、留言板與 BGM 文件夾掃描需要 PHP）。
-3. 確保 Apache 用戶對以下文件/目錄有寫入權限：
-   - `counter.txt`（計數器數據）
-   - `messages.json`（留言板數據）
-   - `markdown/`（若使用管理後台上傳）
-   - `article/`（若使用管理後台上傳 HTML 文件）
-4. 可選：啟用 `mod_rewrite` 以支持 `/post/<slug>` 與 `/category/<name>` 美化 URL。
+Both modes are identical from the browser's point of view: one origin, same cookies.
 
-```bash
-# Linux / macOS 示例
-sudo chown -R www-data:www-data counter.txt messages.json markdown article
-sudo chmod 664 counter.txt messages.json
-sudo chmod 775 markdown article
+On first run you are asked to create the administrator password (stored as PBKDF2 in `data/admin.json`).
+For unattended runs set `ADMIN_PASSWORD` (and optionally `ADMIN_USERNAME`) in the environment.
+
+Only that administrator can publish, edit or delete articles or moderate the guestbook.
+
+## Deploy statically (GitHub Pages)
+
+Push the repository as is. Everything that does not need a backend keeps working:
+articles, categories, search, the Markdown reader (with MathJax), RSS, the sitemap
+and the BGM player for tracks you link directly. The counter falls back to
+`localStorage`; the guestbook and the Admin Studio show a "needs the local server" notice.
+
+## BGM player
+
+The home-page player merges two sources behind one set of controls:
+
+- **YouTube playlist** — configured in `bgm/playlist.json`. Put a `music.youtube.com` album (`browse/MPREb_…`)
+  or playlist URL in `url`; the embedded player needs the playlist id (`OLAK5uy_…` / `PL…` / `RDCLAK5uy_…`) in
+  `playlistId`. If it is missing, the local server resolves it once (`/api/youtube-playlist`) and writes it back,
+  so static hosting can use it too. The playlist is selected automatically when the page opens. Browsers block
+  unmuted autoplay before the first click, so when that happens the player shows a "press PLAY" hint and the
+  first click starts it.
+- **Local tracks** — files in `bgm/` (listed via `/api/bgm`), plus the local-file and URL inputs; MIDI files
+  are synthesised in the browser.
+
+## Writing articles
+
+Articles are Markdown files in `content/`:
+
+```
+content/<id>.md          English (required)
+content/<id>.ja.md       Japanese (optional)
+content/<id>.zh-TW.md    Traditional Chinese (optional)
 ```
 
-## 🖥️ 本地開發（可選 Node.js 後台）
+`articles.json` is the index; each entry may carry an `i18n` block with a translated
+`title`, `summary` and `category`. Missing translations fall back to English.
 
-若需要在本地使用在線發布、上傳、刪除功能，可啟動 Node.js 後端：
+Use the **Admin Studio** (`/admin.html`) to write, import, edit and delete articles — it
+writes these files, updates the index and regenerates `rss.xml` for you.
 
-```bash
-npm install
-npm start
-```
-
-- 博客首頁：[http://localhost:3000/index.html](http://localhost:3000/index.html)
-- 發布管理後台：[http://localhost:3000/autouploader.html](http://localhost:3000/autouploader.html)
-- Markdown 閱讀器：[http://localhost:3000/markdown_reader.html](http://localhost:3000/markdown_reader.html)
-
-## 📁 文件結構
+## Project layout
 
 ```
-.
-├── index.html                  # 首頁
-├── markdown_reader.html        # Markdown 閱讀器
-├── autouploader.html           # 管理後台
-├── sitemap.html                # 站點地圖
-├── rss.xml                     # RSS 訂閱源
-├── articles.json               # 文章索引
-├── counter.php                 # PHP 訪客計數器
-├── counter.txt                 # 計數器數據（需可寫）
-├── guestbook.php               # PHP 留言板 API
-├── messages.json               # 留言數據（需可寫）
-├── bgm-list.php                # BGM 文件夾掃描 API
-├── bgm/                        # BGM 音頻/MIDI 文件目錄
-├── .htaccess                   # Apache 配置
-├── css/style.css               # 公共復古樣式
-├── js/script.js                # 公共腳本
-├── about/about.html            # 關於頁面
-├── contact/contact.html        # 聯繫與留言板
-├── posts/posts.html            # 文章存檔
-├── article/                    # HTML 文章目錄
-├── markdown/                   # Markdown 文章目錄
-└── vectorImages/               # SVG 圖標與 88x31 徽章
+├── index.html            Home: profile, counter, BGM player, filters, latest posts
+├── articles.html         Archive by year and category
+├── article.html          Markdown reader (?post=<id>, or /post/<id>)
+├── about.html            Webmaster profile and site history
+├── contact.html          Contact and guestbook
+├── links.html            Links and webring
+├── sitemap.html          Site map (generated from articles.json)
+├── 404.html
+├── admin.html            Admin Studio (login required for any write operation)
+├── css/style.css         Single stylesheet
+├── js/i18n.js            Translations (en / ja / zh-TW) + language switcher
+├── js/app.js             Shared front-end logic
+├── js/admin.js           Admin Studio logic
+├── api/server.py         Backend: sessions, articles, guestbook, counter, BGM, RSS
+├── serve.py              Launcher: Apache + Python, configurable port
+├── content/              Markdown articles (+ per-language variants)
+├── articles.json         Article index (public)
+├── rss.xml               RSS 2.0 feed (regenerated by the backend)
+├── data/                 Runtime: admin.json, messages.json, counter.txt
+├── bgm/                  Audio / MIDI tracks + playlist.json (YouTube playlist)
+├── badges/               88x31 GIF badge pool (random picks on Links / About / Contact)
+└── vectorImages/         Site icon and retro cursor
 ```
 
-## 🎵 BGM 播放器使用
+## API overview
 
-首頁的 BGM Player 會自動掃描 `bgm/` 文件夾中的音頻/MIDI 文件：
+All endpoints are JSON under `/api/`. Reads are public except where noted.
 
-1. 把音頻文件放到 `bgm/` 目錄：
-   - 支持格式：`.mp3`, `.ogg`, `.wav`, `.flac`, `.m4a`, `.aac`, `.mid`, `.midi`
-2. 刷新首頁，下拉菜單會自動列出可用曲目。
-3. 如果沒有 PHP，仍可通過「本地文件上傳」或「URL 輸入」播放。
+| Method | Path | Auth | Purpose |
+|--------|------|------|---------|
+| GET | `/api/health` | – | `{ok, server}` |
+| GET | `/api/session` | – | Current session |
+| POST | `/api/login` | – | Login (rate-limited, HttpOnly session cookie) |
+| POST | `/api/logout` | – | Logout |
+| GET | `/api/counter` | – | Increment and read the hit counter |
+| GET | `/api/bgm` | – | List tracks in `bgm/` |
+| GET | `/api/youtube-playlist` | – | Resolve `bgm/playlist.json` to an embeddable playlist id |
+| GET / POST | `/api/guestbook` | – | Read / post messages |
+| DELETE | `/api/guestbook/<id>` | admin | Delete a message |
+| GET | `/api/articles` | – | Article index |
+| GET | `/api/articles/<id>/content` | admin | Raw Markdown per language |
+| POST | `/api/articles` | admin | Create or update an article |
+| DELETE | `/api/articles/<id>` | admin | Delete an article and its files |
+| POST | `/api/rss/rebuild` | admin | Regenerate `rss.xml` |
 
-## 📝 添加新文章（純 Apache 模式）
+## Contact
 
-1. 在 `markdown/` 下新建 `.md` 文件，建議包含 FrontMatter：
-
-```markdown
----
-title: 你的文章標題
-date: 2026-10-18
-category: 算法
-tags: ["算法", "示例"]
-summary: 文章摘要...
----
-
-# 正文
-```
-
-2. 將對應條目追加到 `articles.json`。
-3. 更新 `rss.xml` 中的 `<item>` 列表。
-4. 更新 `sitemap.html` 將自動從 `articles.json` 加載，無需手動修改。
-
-## 💌 聯繫
-
-- Telegram：[https://t.me/2scomplementblog](https://t.me/2scomplementblog)
-- GitHub：[https://github.com/2scotoyoumu](https://github.com/2scotoyoumu)
-- 留言板：[./contact/contact.html](./contact/contact.html)
+- GitHub: <https://github.com/kkkmkw97>
+- Guestbook: `/contact.html` (requires the local server)

@@ -1,0 +1,15 @@
+# Runtime data — never commit credentials or user-generated content
+data/admin.json
+data/messages.json
+data/*.tmp
+
+# Launcher runtime directory (generated httpd.conf, logs, pid)
+.server/
+
+# Editor / OS noise
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log

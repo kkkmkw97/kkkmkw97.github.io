@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="title.contact">†*:.｡. Contact & Guestbook .｡.:*† kkkmkw97's Sanctuary</title>
+<link rel="icon" href="./vectorImages/kkkmkw97-blog-icon.svg" type="image/x-icon" />
+<link rel="stylesheet" href="./css/style.css">
+<script src="./js/i18n.js"></script>
+<script src="./js/app.js"></script>
+</head>
+
+<body>
+
+<div class="crt-overlay"></div>
+
+<!-- 頂部跑馬燈 -->
+<div class="marquee-top">
+    <marquee behavior="scroll" direction="left" scrollamount="4" data-i18n="marquee.main">★*ﾟ*☆*ﾟ*★ Welcome to kkkmkw97's personal web sanctuary! Since 2008.03.14 ★ NOW: discrete mathematics & competitive programming ★ No recurrence is unsolvable… ☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★</marquee>
+</div>
+<div class="marquee-sub">
+    <marquee behavior="scroll" direction="right" scrollamount="3" data-i18n="marquee.sub" data-i18n-params='{"server":"Static (GitHub Pages)"}'>[SYSTEM NOTICE] Hosted on Static (GitHub Pages)</marquee>
+</div>
+
+<!-- 頂部導航條 -->
+<div class="retro-nav-container">
+    <a href="./index.html" class="retro-nav-link" data-i18n="nav.home">[ HOME ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./articles.html" class="retro-nav-link" data-i18n="nav.articles">[ ARTICLES ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./article.html" class="retro-nav-link" data-i18n="nav.markdown">[ MARKDOWN READER ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./about.html" class="retro-nav-link" data-i18n="nav.about">[ ABOUT ME ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./contact.html" class="retro-nav-link" data-i18n="nav.contact">[ CONTACT ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./links.html" class="retro-nav-link" data-i18n="nav.links">[ LINKS ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./admin.html" class="retro-nav-link" data-i18n="nav.admin">[ ADMIN STUDIO ]</a>
+    <span class="lang-switch" role="group" aria-label="Language">
+        <span class="lang-switch__label" data-i18n="lang.label">LANG:</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+    </span>
+</div>
+
+<div class="main-wrapper">
+    <!-- 看板標題 -->
+    <div class="header-box">
+        <div style="color: #ff3385; font-size: 13px; font-weight: bold; margin-bottom: 4px;">† CONTACT & GUESTBOOK †</div>
+        <h1 class="header-title" data-i18n="contact.title">★ Contact ★</h1>
+        <p class="header-desc" data-i18n="contact.quote">「Welcome to the sanctuary. Kiriban reports, mutual links, math questions — anything goes.」</p>
+    </div>
+
+    <table class="layout-table" style="width: 100%; margin: 0;" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+            <!-- 左欄：管理人連絡先 -->
+            <td width="320" valign="top">
+                <div class="widget-box">
+                    <div class="widget-header" data-i18n="contact.master.header">★ MASTER CONTACT ★</div>
+                    <div class="widget-body">
+                        <table class="contact-grid">
+                            <tr>
+                                <td class="contact-icon">◆ GITHUB:</td>
+                                <td><a href="https://github.com/kkkmkw97" target="_blank" rel="noopener">github.com/kkkmkw97</a></td>
+                            </tr>
+                            <tr>
+                                <td class="contact-icon" data-i18n="contact.kiriban">♡ KIRI:</td>
+                                <td data-i18n="contact.kiribanText">Hit a round number? Leave a note!</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="widget-box">
+                    <div class="widget-header" data-i18n="contact.mutual.header">✦ Mutual links ✦</div>
+                    <div class="widget-body" style="font-size: 12px; line-height: 1.8;">
+                        <p data-i18n="contact.mutual.text">This site is link-free. Mutual links welcome — take a banner below.</p>
+                        <div class="badges-table" data-badges="3" style="margin-top: 10px;"></div>
+                        <p class="tiny muted" style="margin-top: 8px;" data-i18n="contact.bannerNote">Banner size: 88x31 • hotlinking allowed</p>
+                    </div>
+                </div>
+
+                <div class="widget-box">
+                    <div class="widget-header" data-i18n="contact.updates.header">✦ Updates ✦</div>
+                    <div class="widget-body">
+                        <ul class="news-list" id="latestPosts"></ul>
+                    </div>
+                </div>
+            </td>
+
+            <!-- 右欄：留言板 -->
+            <td valign="top" style="padding-left: 15px;">
+                <div class="guestbook-box" style="padding: 15px;">
+                    <h2 style="color: #ff8ad6; font-size: 16px; border-bottom: 1px dashed #ff3385; padding-bottom: 6px; margin-bottom: 15px;" data-i18n="gb.title">◆ Guestbook</h2>
+
+                    <div class="guestbook-form">
+                        <form id="guestbookForm">
+                            <table class="kakiko-table" width="100%" border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td class="kakiko-label" data-i18n="gb.name">Name：</td>
+                                    <td><input type="text" id="gbName" maxlength="32" data-i18n-placeholder="gb.namePlaceholder" placeholder="Anonymous"></td>
+                                </tr>
+                                <tr>
+                                    <td class="kakiko-label" data-i18n="gb.mood">Mood：</td>
+                                    <td><select id="gbMood"></select></td>
+                                </tr>
+                                <tr>
+                                    <td class="kakiko-label" data-i18n="gb.body">Message：</td>
+                                    <td><textarea id="gbBody" rows="4" maxlength="500" required data-i18n-placeholder="gb.bodyPlaceholder" placeholder="Hello! Leave a message…"></textarea></td>
+                                </tr>
+                            </table>
+                            <div style="text-align: right; margin-top: 10px;">
+                                <button type="submit" class="btn-retro" id="gbSubmit" data-i18n="gb.submit">◆ Submit</button>
+                            </div>
+                            <div id="gbStatus" class="tiny" style="margin-top: 8px; color: #7dffbf;" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+
+                    <div id="guestbookEntries">
+                        <p class="status-line" data-i18n="gb.loading">Loading guestbook…</p>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- 底部 Footer -->
+<div class="retro-footer">
+    <p class="footer-quote" data-i18n="footer.quote">† Waiting for you at the boundary between darkness and mathematics. Reality is just a bad trip †</p>
+    <p data-i18n="footer.server" data-i18n-params='{"server":"Static (GitHub Pages)"}'>✦ Best viewed with Internet Explorer 6.0 at 1024x768 resolution • Hosted on Static (GitHub Pages) ✦</p>
+    <p data-i18n="footer.copyright">Copyright (c) 2008-2026 kkkmkw97's Secret Diary. All rights reserved.</p>
+    <div class="footer-links" style="margin-top: 8px;">
+        <a href="./sitemap.html" data-i18n="footer.sitemap">SiteMap</a> |
+        <a href="./links.html" data-i18n="footer.links">Links</a> |
+        <a href="./rss.xml" data-i18n="footer.rss">RSS</a> |
+        <a href="./contact.html" data-i18n="footer.contact">Guestbook</a> |
+        <a href="https://github.com/kkkmkw97" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a> |
+        <a href="./admin.html" data-i18n="footer.admin">Admin Studio</a>
+    </div>
+</div>
+<script>
+(function () {
+    'use strict';
+    const { t, escapeHtml, loadGuestbook, submitGuestbook, loadArticles, localize, renderNewsList, onRelocalize } = window.App;
+
+    const form = document.getElementById('guestbookForm');
+    const entries = document.getElementById('guestbookEntries');
+    const status = document.getElementById('gbStatus');
+    const moodSelect = document.getElementById('gbMood');
+    let available = false;
+
+    function renderMoods() {
+        const moods = t('gb.moods') || [];
+        moodSelect.innerHTML = moods.map(m => `<option value="${escapeHtml(m.value)}">${escapeHtml(m.label)}</option>`).join('');
+    }
+
+    async function refresh() {
+        available = await loadGuestbook(entries);
+    }
+
+    async function renderLatest() {
+        const articles = (await loadArticles()).map(localize);
+        renderNewsList(document.getElementById('latestPosts'), articles, 4);
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const body = document.getElementById('gbBody').value.trim();
+        if (!body) {
+            status.style.color = '#ff3385';
+            status.textContent = t('gb.errorEmpty');
+            return;
+        }
+        const button = document.getElementById('gbSubmit');
+        button.disabled = true;
+        const result = await submitGuestbook({
+            name: document.getElementById('gbName').value.trim() || t('gb.namePlaceholder'),
+            mood: moodSelect.value,
+            body
+        });
+        button.disabled = false;
+        if (result.ok) {
+            status.style.color = '#7dffbf';
+            status.textContent = t('gb.submitted');
+            form.reset();
+            await refresh();
+        } else {
+            status.style.color = '#ff3385';
+            status.textContent = t('gb.errorSubmit', { error: result.error });
+        }
+    });
+
+    function boot() {
+        renderMoods();
+        refresh();
+        renderLatest();
+    }
+    boot();
+    onRelocalize(() => { renderMoods(); if (available) refresh(); renderLatest(); });
+})();
+</script>
+
+</body>
+</html>

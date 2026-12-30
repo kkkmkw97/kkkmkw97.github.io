@@ -1,13 +1,15 @@
-BGM Folder
+BGM folder
 ==========
 
-Put your audio/MIDI files here. Supported formats:
-  - MP3, OGG, WAV, FLAC, M4A, AAC
-  - MID, MIDI
+Put audio or MIDI files here. The BGM player on the home page lists them
+automatically through the local server (python serve.py -> /api/bgm).
 
-The index.html BGM player will automatically list files from this folder
-via bgm-list.php (requires Apache + PHP).
+Supported: mp3, ogg, wav, flac, m4a, aac, mid, midi
+File names may be in any language - they are URL-encoded by the server.
 
-If PHP is not available, you can still use:
-  - Local file upload
-  - Direct audio/MIDI URL input
+playlist.json
+--------------
+The YouTube playlist that the player starts with. Edit "url" to change it
+(a music.youtube.com album or playlist page). "playlistId" is what the
+embedded player needs; leave it out and the local server fills it in once.
+Set "autoplay": false to start the page with the player idle.

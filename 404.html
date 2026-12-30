@@ -1,51 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>†*:.｡. 404 Not Found .｡.:*† 2scomplement's Sanctuary</title>
-<link rel="icon" href="./vectorImages/2scompliment-blog-icon.svg" type="image/x-icon" />
+<title data-i18n="title.404">†*:.｡. 404 Not Found .｡.:*† kkkmkw97's Sanctuary</title>
+<link rel="icon" href="./vectorImages/kkkmkw97-blog-icon.svg" type="image/x-icon" />
 <link rel="stylesheet" href="./css/style.css">
-<script src="./js/script.js"></script>
-
-<style>
-.error-code {
-    font-family: 'Courier New', monospace;
-    font-size: 72px;
-    color: #ff3385;
-    text-shadow: 0 0 10px #ff3385;
-    font-weight: bold;
-    letter-spacing: 8px;
-}
-.error-sub {
-    font-size: 14px;
-    color: #ff8ad6;
-    margin: 10px 0 20px 0;
-}
-.youmu-lost {
-    width: 120px;
-    height: 120px;
-    border: 2px solid #ff3385;
-    display: block;
-    margin: 0 auto 15px auto;
-    object-fit: cover;
-}
-.konsole {
-    background: #000000;
-    border: 1px solid #7dffbf;
-    color: #7dffbf;
-    font-family: 'Courier New', monospace;
-    font-size: 12px;
-    padding: 12px;
-    margin: 15px auto;
-    width: 420px;
-    text-align: left;
-}
-.konsole-line {
-    margin: 2px 0;
-}
-</style>
+<script src="./js/i18n.js"></script>
+<script src="./js/app.js"></script>
 </head>
 
 <body>
@@ -54,37 +17,42 @@
 
 <!-- 頂部跑馬燈 -->
 <div class="marquee-top">
-    <marquee behavior="scroll" direction="left" scrollamount="4">
-        ★*ﾟ*☆*ﾟ*★ 404 NOT FOUND • ページが存在しないようです • 迷子の魂魄妖夢を探しています ☆ (´；ω；`) ★*ﾟ*☆*ﾟ*★
-    </marquee>
+    <marquee behavior="scroll" direction="left" scrollamount="4" data-i18n="marquee.main">★*ﾟ*☆*ﾟ*★ Welcome to kkkmkw97's personal web sanctuary! Since 2008.03.14 ★ NOW: discrete mathematics & competitive programming ★ No recurrence is unsolvable… ☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★</marquee>
+</div>
+<div class="marquee-sub">
+    <marquee behavior="scroll" direction="right" scrollamount="3" data-i18n="marquee.sub" data-i18n-params='{"server":"Static (GitHub Pages)"}'>[SYSTEM NOTICE] Hosted on Static (GitHub Pages)</marquee>
 </div>
 
 <!-- 頂部導航條 -->
 <div class="retro-nav-container">
-    <a href="./index.html" class="retro-nav-link">[ HOME (首頁) ]</a>
+    <a href="./index.html" class="retro-nav-link" data-i18n="nav.home">[ HOME ]</a>
     <span class="nav-sep">|</span>
-    <a href="./article/article_nav.html" class="retro-nav-link">[ ARTICLES (文章引導) ]</a>
+    <a href="./articles.html" class="retro-nav-link" data-i18n="nav.articles">[ ARTICLES ]</a>
     <span class="nav-sep">|</span>
-    <a href="./markdown_reader.html" class="retro-nav-link">[ MARKDOWN READER ]</a>
+    <a href="./article.html" class="retro-nav-link" data-i18n="nav.markdown">[ MARKDOWN READER ]</a>
     <span class="nav-sep">|</span>
-    <a href="./about/about.html" class="retro-nav-link">[ ABOUT ME (自己紹介) ]</a>
+    <a href="./about.html" class="retro-nav-link" data-i18n="nav.about">[ ABOUT ME ]</a>
     <span class="nav-sep">|</span>
-    <a href="./contact/contact.html" class="retro-nav-link">[ CONTACT (連絡板) ]</a>
+    <a href="./contact.html" class="retro-nav-link" data-i18n="nav.contact">[ CONTACT ]</a>
     <span class="nav-sep">|</span>
-    <a href="./autouploader.html" class="retro-nav-link">[ ADMIN STUDIO (管理室) ]</a>
+    <a href="./links.html" class="retro-nav-link" data-i18n="nav.links">[ LINKS ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./admin.html" class="retro-nav-link" data-i18n="nav.admin">[ ADMIN STUDIO ]</a>
+    <span class="lang-switch" role="group" aria-label="Language">
+        <span class="lang-switch__label" data-i18n="lang.label">LANG:</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+    </span>
 </div>
 
 <div class="main-wrapper-narrow">
     <div class="header-box" style="padding: 30px 20px;">
         <div class="error-code">404</div>
-        <p class="error-sub">† PAGE NOT FOUND [ページが見つかりません] †</p>
-        
-        <!-- Tenor pixel Youmu GIF -->
-        <img src="https://media.tenor.com/ISo-SqYX_b0AAAAM/touhou-konpaku-youmu.gif" class="youmu-lost" alt="Lost Youmu">
-        
-        <p style="font-size: 13px; color: #ffd8f2; margin-bottom: 15px;">
-            看起来这个页面被半人半灵的剑风吹散了……<br>
-            也许是 URL 输错了，或者这个页面正在「幽明结界」的另一侧。
+        <p class="error-sub" data-i18n="notfound.sub">† PAGE NOT FOUND †</p>
+
+        <p style="font-size: 13px; color: #ffd8f2; margin-bottom: 15px;" data-i18n="notfound.body">
+            This page does not exist. The URL may be mistyped, or the page has moved.
         </p>
 
         <div class="konsole">
@@ -96,39 +64,43 @@
         </div>
 
         <div style="margin-top: 20px;">
-            <a href="./index.html" class="btn-retro" style="text-decoration: none;">← 返回首頁 (HOME)</a>
-            <a href="./sitemap.html" class="btn-retro-secondary" style="text-decoration: none; margin-left: 10px;">サイトマップ (SiteMap)</a>
+            <a href="./index.html" class="btn-retro" style="text-decoration: none;" data-i18n="notfound.home">← Home</a>
+            <a href="./sitemap.html" class="btn-retro-secondary" style="text-decoration: none; margin-left: 10px;" data-i18n="notfound.sitemap">Site Map</a>
         </div>
     </div>
 
     <div class="news-box" style="text-align: center;">
-        <span class="news-title">✦ 也許你想找這些？ ✦</span>
-        <div style="margin-top: 10px;">
-            <a href="./posts/posts.html" class="category-tag">日誌倉庫</a>
-            <a href="./contact/contact.html" class="category-tag">連絡板</a>
-            <a href="./rss.xml" class="category-tag">RSS</a>
-            <a href="./markdown_reader.html" class="category-tag">Markdown Reader</a>
-        </div>
+        <span class="news-title" data-i18n="notfound.suggestions">✦ Looking for one of these? ✦</span>
+        <div style="margin-top: 10px;" id="suggestions"></div>
     </div>
 </div>
 
+<!-- 底部 Footer -->
 <div class="retro-footer">
-    <p class="footer-quote">† 404 は現実の欠片。闇の中で待っていれば、いつか辿り着ける †</p>
-    <p>✦ Best viewed with Internet Explorer 6.0 at 1024x768 resolution • Hosted on Apache HTTP Server ✦</p>
-    <p>Copyright (c) 2008-2026 2scomplement's Secret Diary. All rights reserved.</p>
+    <p class="footer-quote" data-i18n="footer.quote">† Waiting for you at the boundary between darkness and mathematics. Reality is just a bad trip †</p>
+    <p data-i18n="footer.server" data-i18n-params='{"server":"Static (GitHub Pages)"}'>✦ Best viewed with Internet Explorer 6.0 at 1024x768 resolution • Hosted on Static (GitHub Pages) ✦</p>
+    <p data-i18n="footer.copyright">Copyright (c) 2008-2026 kkkmkw97's Secret Diary. All rights reserved.</p>
     <div class="footer-links" style="margin-top: 8px;">
-        <a href="./sitemap.html">SiteMap</a> |
-        <a href="./links.html">Links</a> |
-        <a href="./rss.xml">RSS</a> |
-        <a href="./contact/contact.html">連絡板</a> |
-        <a href="https://t.me/2scomplementblog">Telegram</a>
+        <a href="./sitemap.html" data-i18n="footer.sitemap">SiteMap</a> |
+        <a href="./links.html" data-i18n="footer.links">Links</a> |
+        <a href="./rss.xml" data-i18n="footer.rss">RSS</a> |
+        <a href="./contact.html" data-i18n="footer.contact">Guestbook</a> |
+        <a href="https://github.com/kkkmkw97" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a> |
+        <a href="./admin.html" data-i18n="footer.admin">Admin Studio</a>
     </div>
 </div>
-
 <script>
-// Display the lost path in the terminal
-const path = window.location.pathname;
-document.getElementById('lostPath').textContent = path || '/';
+(function () {
+    'use strict';
+    const { t, escapeHtml, onRelocalize } = window.App;
+    document.getElementById('lostPath').textContent = window.location.pathname || '/';
+    const render = () => {
+        document.getElementById('suggestions').innerHTML = (t('notfound.suggestionsLinks') || []).map(l =>
+            `<a href="${escapeHtml(l.href)}" class="category-tag" style="margin: 0 3px;">${escapeHtml(l.label)}</a>`).join('');
+    };
+    render();
+    onRelocalize(render);
+})();
 </script>
 
 </body>

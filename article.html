@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="title.article">†*:.｡. kkkmkw97's Diary Reader .｡.:*†</title>
+<link rel="icon" href="./vectorImages/kkkmkw97-blog-icon.svg" type="image/x-icon" />
+<link rel="stylesheet" href="./css/style.css">
+<script src="./js/i18n.js"></script>
+<script src="./js/app.js"></script>
+
+<!-- Marked.js 解析 Markdown -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- MathJax 支持數學公式渲染 -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+
+<div class="crt-overlay"></div>
+
+<!-- 頂部跑馬燈 -->
+<div class="marquee-top">
+    <marquee behavior="scroll" direction="left" scrollamount="4" data-i18n="marquee.main">★*ﾟ*☆*ﾟ*★ Welcome to kkkmkw97's personal web sanctuary! Since 2008.03.14 ★ NOW: discrete mathematics & competitive programming ★ No recurrence is unsolvable… ☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★</marquee>
+</div>
+<div class="marquee-sub">
+    <marquee behavior="scroll" direction="right" scrollamount="3" data-i18n="marquee.sub" data-i18n-params='{"server":"Static (GitHub Pages)"}'>[SYSTEM NOTICE] Hosted on Static (GitHub Pages)</marquee>
+</div>
+
+<!-- 頂部導航條 -->
+<div class="retro-nav-container">
+    <a href="./index.html" class="retro-nav-link" data-i18n="nav.home">[ HOME ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./articles.html" class="retro-nav-link" data-i18n="nav.articles">[ ARTICLES ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./article.html" class="retro-nav-link" data-i18n="nav.markdown">[ MARKDOWN READER ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./about.html" class="retro-nav-link" data-i18n="nav.about">[ ABOUT ME ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./contact.html" class="retro-nav-link" data-i18n="nav.contact">[ CONTACT ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./links.html" class="retro-nav-link" data-i18n="nav.links">[ LINKS ]</a>
+    <span class="nav-sep">|</span>
+    <a href="./admin.html" class="retro-nav-link" data-i18n="nav.admin">[ ADMIN STUDIO ]</a>
+    <span class="lang-switch" role="group" aria-label="Language">
+        <span class="lang-switch__label" data-i18n="lang.label">LANG:</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW">繁體中文</button>
+    </span>
+</div>
+
+<div class="main-wrapper">
+    <div id="contentArea">
+        <p class="status-line" data-i18n="reader.loading">Loading article…</p>
+    </div>
+</div>
+
+<!-- 底部 Footer -->
+<div class="retro-footer">
+    <p class="footer-quote" data-i18n="footer.quote">† Waiting for you at the boundary between darkness and mathematics. Reality is just a bad trip †</p>
+    <p data-i18n="footer.server" data-i18n-params='{"server":"Static (GitHub Pages)"}'>✦ Best viewed with Internet Explorer 6.0 at 1024x768 resolution • Hosted on Static (GitHub Pages) ✦</p>
+    <p data-i18n="footer.copyright">Copyright (c) 2008-2026 kkkmkw97's Secret Diary. All rights reserved.</p>
+    <div class="footer-links" style="margin-top: 8px;">
+        <a href="./sitemap.html" data-i18n="footer.sitemap">SiteMap</a> |
+        <a href="./links.html" data-i18n="footer.links">Links</a> |
+        <a href="./rss.xml" data-i18n="footer.rss">RSS</a> |
+        <a href="./contact.html" data-i18n="footer.contact">Guestbook</a> |
+        <a href="https://github.com/kkkmkw97" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a> |
+        <a href="./admin.html" data-i18n="footer.admin">Admin Studio</a>
+    </div>
+</div>
+<script>
+(function () {
+    'use strict';
+    const { t, escapeHtml, loadArticles, localize, parseFrontMatter, configureMarked, typesetMath, onRelocalize } = window.App;
+    const I18N = window.I18N;
+
+    const container = document.getElementById('contentArea');
+    const params = new URLSearchParams(window.location.search);
+    const postId = params.get('post');
+
+    configureMarked();
+
+    /** Rewrite links pointing at content/*.md to the reader URL. */
+    function rewriteContentLinks(html) {
+        return html.replace(/href="(\.?\/)?(content\/)?([a-z0-9][a-z0-9-]*)\.md"/gi, (m, prefix, dir, id) =>
+            `href="article.html?post=${id}"`);
+    }
+
+    async function fetchText(path) {
+        try {
+            const res = await fetch(path, { cache: 'no-store' });
+            if (!res.ok) return { ok: false, status: res.status };
+            return { ok: true, text: await res.text() };
+        } catch (e) {
+            return { ok: false, status: 0 };
+        }
+    }
+
+    /* Without ?post= the reader lists every article. */
+    function renderList(articles) {
+        container.innerHTML = `
+            <div class="article-paper">
+                <h2 style="color: #ff8ad6; font-size: 20px; margin-bottom: 15px; text-align: center; border-bottom: 1px dashed #ff3385; padding-bottom: 6px;" data-i18n="reader.listTitle">★ ALL ARTICLES ARCHIVE ★</h2>
+                <div>
+                    ${articles.map(a => `
+                        <div style="background: #0a0010; border: 1px solid #ff3385; padding: 12px; margin-bottom: 12px;">
+                            <a href="${escapeHtml(a.url)}" style="color: #ff8ad6; font-size: 14px; font-weight: bold; text-decoration: underline;">◆ ${escapeHtml(a.title)}</a>
+                            <div style="font-size: 11px; color: #c9a0dc; margin: 4px 0;">
+                                <span>♡ ${escapeHtml(a.category)}</span> | <span>${escapeHtml(t('post.date', { date: a.date }))}</span>
+                            </div>
+                            <p style="font-size: 12px; color: #ffd8f2;">${escapeHtml(a.summary)}</p>
+                        </div>`).join('')}
+                </div>
+            </div>`;
+    }
+
+    function renderError(path) {
+        container.innerHTML = `
+            <div class="article-paper" style="text-align: center;">
+                <h2 style="color: #ff3385;">(TwT) ${escapeHtml(t('reader.notFoundTitle'))}</h2>
+                <p>${escapeHtml(t('reader.notFoundBody', { path }))}</p>
+                <br>
+                <a href="./index.html" style="color: #7dffbf;">← ${escapeHtml(t('reader.backHome'))}</a>
+            </div>`;
+    }
+
+    async function renderArticle(articles) {
+        const article = articles.find(a => a.id === postId);
+        if (!article) { renderError(postId || ''); return; }
+
+        // 當前語言優先，缺少翻譯時退回英文原文
+        const wanted = I18N.contentPath(article);
+        let result = await fetchText(wanted);
+        let usedFallback = false;
+        if (!result.ok && wanted !== article.file) {
+            result = await fetchText(article.file);
+            usedFallback = result.ok;
+        }
+        if (!result.ok) { renderError(wanted); return; }
+
+        const { metadata, body } = parseFrontMatter(result.text);
+        const view = localize(article);
+        const title = metadata.title || view.title || t('reader.untitled');
+        const category = metadata.category || view.category;
+        const date = metadata.date || article.date || '';
+        const tags = Array.isArray(metadata.tags) && metadata.tags.length ? metadata.tags : (article.tags || []);
+        document.title = `† ${title} † kkkmkw97's Diary`;
+
+        const html = rewriteContentLinks(window.marked ? window.marked.parse(body) : `<pre>${escapeHtml(body)}</pre>`);
+
+        const index = articles.findIndex(a => a.id === article.id);
+        const newer = index > 0 ? localize(articles[index - 1]) : null;
+        const older = index >= 0 && index < articles.length - 1 ? localize(articles[index + 1]) : null;
+        const related = articles.filter(a => a.id !== article.id && a.category === article.category).slice(0, 3).map(localize);
+
+        const navCard = (post, side) => post
+            ? `<a href="${escapeHtml(post.url)}" class="nav-card" ${side === 'right' ? 'style="text-align: right;"' : ''}>
+                   <span class="nav-label">${escapeHtml(t(side === 'right' ? 'reader.newer' : 'reader.older'))}</span>
+                   <span class="nav-title">${escapeHtml(post.title)}</span>
+               </a>`
+            : `<div class="nav-card nav-card--muted" ${side === 'right' ? 'style="text-align: right;"' : ''}>
+                   <span class="nav-label">${escapeHtml(t(side === 'right' ? 'reader.newerEmpty' : 'reader.olderEmpty'))}</span>
+               </div>`;
+
+        container.innerHTML = `
+            <div class="article-paper">
+                <div class="article-header-meta">
+                    <h1 class="article-title">★ ${escapeHtml(title)} ★</h1>
+                    <div class="meta-badges">
+                        <a href="articles.html?category=${encodeURIComponent(article.category)}" class="category-tag" data-cat="${escapeHtml(article.category)}">♡ ${escapeHtml(category)}</a>
+                        ${date ? `<span>${escapeHtml(t('post.date', { date }))}</span>` : ''}
+                        ${tags.map(tag => `<span style="margin-left: 6px;">#${escapeHtml(tag)}</span>`).join('')}
+                    </div>
+                </div>
+
+                ${usedFallback ? `<div class="news-box" style="margin-bottom: 15px;">※ ${escapeHtml(t('reader.fallbackNotice', { lang: I18N.langName(I18N.getLang()) }))}</div>` : ''}
+
+                <div class="markdown-body" id="articleBody">${html}</div>
+
+                <!-- 上一篇 / 下一篇導航 (Table 排版) -->
+                <table class="post-navigation-table">
+                    <tr>
+                        <td width="48%" valign="top">${navCard(older, 'left')}</td>
+                        <td width="4%"></td>
+                        <td width="48%" valign="top">${navCard(newer, 'right')}</td>
+                    </tr>
+                </table>
+
+                <!-- 相關文章推薦 -->
+                ${related.length ? `
+                    <div class="related-box">
+                        <div class="related-title">✦ ${escapeHtml(t('reader.related'))} ✦</div>
+                        <ul class="related-items">
+                            ${related.map(r => `<li><a href="${escapeHtml(r.url)}">[${escapeHtml(r.category)}] ${escapeHtml(r.title)}</a></li>`).join('')}
+                        </ul>
+                    </div>` : ''}
+            </div>`;
+
+        typesetMath(document.getElementById('articleBody'));
+    }
+
+    async function render() {
+        const raw = await loadArticles();
+        if (!postId) { renderList(raw.map(localize)); return; }
+        await renderArticle(raw);
+    }
+
+    onRelocalize(render);
+    render().catch(() => renderError(postId || ''));
+})();
+</script>
+
+</body>
+</html>
