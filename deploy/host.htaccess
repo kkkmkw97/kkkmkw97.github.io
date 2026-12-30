@@ -1,0 +1,48 @@
+# kkkmkw97's Web Sanctuary - Apache/LiteSpeed shared-hosting configuration
+# (Document root of the virtual host. The local launcher ignores this file.)
+
+DirectoryIndex index.html index.htm
+AddDefaultCharset UTF-8
+
+# MIME types
+<IfModule mod_mime.c>
+    AddType text/markdown .md
+    AddType application/json .json
+    AddType image/svg+xml .svg
+    AddType audio/midi .mid .midi
+    AddType application/rss+xml .rss
+    AddType application/xml .xml
+    AddType audio/mpeg .mp3
+    AddType audio/ogg .ogg
+    AddType audio/wav .wav
+    AddType image/bmp .bmp
+</IfModule>
+
+# Never serve source files or dotfiles (data/ lives outside the document root)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(py|pyc|conf|log|toml|yml|yaml|sql|bak)$">
+    Require all denied
+</FilesMatch>
+
+# Pretty article URLs: /post/<id> -> article.html?post=<id>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    RewriteRule ^post/([a-z0-9][a-z0-9-]*)/?$ article.html?post=$1 [QSA,L]
+</IfModule>
+
+# Error documents
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+# Caching
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|json|xml|rss|md|txt)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|svg|gif|png|jpg|jpeg|webp|ico|bmp|mid|midi|mp3|ogg|wav)$">
+        Header set Cache-Control "max-age=3600"
+    </FilesMatch>
+</IfModule>

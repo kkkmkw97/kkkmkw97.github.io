@@ -47,6 +47,20 @@ The home-page player merges two sources behind one set of controls:
 - **Local tracks** — files in `bgm/` (listed via `/api/bgm`), plus the local-file and URL inputs; MIDI files
   are synthesised in the browser.
 
+## Deploy to shared hosting (AdminBolt / cPanel-style, Apache or LiteSpeed)
+
+```bash
+python deploy/build.py          # -> .deploy/ with public_html/, app/ (Passenger WSGI) and data/
+```
+
+Upload `.deploy/public_html/*` to the domain's document root, `.deploy/app/` next to it and
+`.deploy/data/` (private, writable) beside it. In the panel's **Applications → New Application**
+pick Runtime *Python*, Application Root `<domain>/app`, Startup File `passenger_wsgi.py`,
+URL path `/api`. Apache keeps serving the static site; Passenger runs the same backend
+(`api/passenger_wsgi.py` wraps `api/server.py`), so the guestbook, counter, BGM listing and the
+admin-only Admin Studio all work on the host. The generated administrator password is printed by
+`build.py` (and stored in `.deploy/ADMIN_PASSWORD.txt`, never uploaded).
+
 ## Writing articles
 
 Articles are Markdown files in `content/`:

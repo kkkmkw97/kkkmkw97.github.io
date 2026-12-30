@@ -52,8 +52,11 @@ from xml.sax.saxutils import escape as xml_escape
 # --------------------------------------------------------------------------- #
 # Paths & constants
 # --------------------------------------------------------------------------- #
-ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data"
+# Shared-hosting (Passenger/WSGI) overrides: SANCTUARY_ROOT points at the public
+# document root (articles.json, content/, bgm/, rss.xml) and SANCTUARY_DATA at a
+# private, writable directory outside the document root (admin.json, messages, counter).
+ROOT = Path(os.environ.get("SANCTUARY_ROOT") or Path(__file__).resolve().parent.parent)
+DATA_DIR = Path(os.environ.get("SANCTUARY_DATA") or (ROOT / "data"))
 CONTENT_DIR = ROOT / "content"
 BGM_DIR = ROOT / "bgm"
 ARTICLES_FILE = ROOT / "articles.json"
