@@ -5,7 +5,7 @@
     <link>./</link>
     <description>Personal web sanctuary - discrete mathematics, algorithms and C++ notes.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 15:37:50 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 19:43:35 +0000</lastBuildDate>
     <atom:link href="./rss.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>./media/logo.gif</url>
@@ -14,12 +14,21 @@
     </image>
 
     <item>
+      <title>The 3:14 Files (part 2): it is still warm</title>
+      <link>./article.html?post=the-314-files-part2</link>
+      <guid isPermaLink="false">./article.html?post=the-314-files-part2</guid>
+      <pubDate>Sun, 14 Mar 2027 00:00:00 +0000</pubDate>
+      <category>Notes</category>
+      <description><![CDATA[You asked whether the phone is all right, and it is. I have written down what it has been doing since New Year, including the things for which I would very much like an explanation.]]></description>
+    </item>
+
+    <item>
       <title>The 3:14 Files (part 1): notes from a phone that shouldn't be online</title>
       <link>./article.html?post=the-314-files</link>
       <guid isPermaLink="false">./article.html?post=the-314-files</guid>
       <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
       <category>Notes</category>
-      <description><![CDATA[In March 2024 I bought a Samsung GT-S3850 from a stranger. It has no Wi-Fi. It has been sending things anyway. This is everything I have written down so far, in order, with the parts I can't explain left in.]]></description>
+      <description><![CDATA[In March 2024 I bought a Samsung GT-S3850 from a stranger. It has no Wi-Fi, and it has been sending things anyway. This is what I have written down, with the parts I can't explain left in.]]></description>
     </item>
 
     <item>

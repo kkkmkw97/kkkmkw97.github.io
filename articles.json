@@ -1,5 +1,32 @@
 [
   {
+    "id": "the-314-files-part2",
+    "title": "The 3:14 Files (part 2): it is still warm",
+    "date": "2027-03-14",
+    "category": "Notes",
+    "tags": [
+      "Sanctuary",
+      "Corby II",
+      "3:14",
+      "ARG"
+    ],
+    "summary": "You asked whether the phone is all right, and it is. I have written down what it has been doing since New Year, including the things for which I would very much like an explanation.",
+    "type": "markdown",
+    "file": "content/the-314-files-part2.md",
+    "i18n": {
+      "ja": {
+        "title": "3:14のファイル（第2編）：まだあたたかい",
+        "category": "ノート",
+        "summary": "電話は元気かと聞かれたが、元気にしている。年が明けてから電話がしたことを、できれば説明がほしかったことも含めて書いておく。"
+      },
+      "zh-TW": {
+        "title": "3:14檔案（第2篇）：手機還是溫的",
+        "category": "筆記",
+        "summary": "有人問起手機好不好，它很好。我把過年以後它做過的事寫在這裡，其中包括幾件我非常希望能得到解釋的事。"
+      }
+    }
+  },
+  {
     "id": "the-314-files",
     "title": "The 3:14 Files (part 1): notes from a phone that shouldn't be online",
     "date": "2026-12-31",
@@ -10,19 +37,19 @@
       "3:14",
       "ARG"
     ],
-    "summary": "In March 2024 I bought a Samsung GT-S3850 from a stranger. It has no Wi-Fi. It has been sending things anyway. This is everything I have written down so far, in order, with the parts I can't explain left in.",
+    "summary": "In March 2024 I bought a Samsung GT-S3850 from a stranger. It has no Wi-Fi, and it has been sending things anyway. This is what I have written down, with the parts I can't explain left in.",
     "type": "markdown",
     "file": "content/the-314-files.md",
     "i18n": {
       "ja": {
-        "title": "3:14のファイル（前編）：ネットにつながっていないはずの携帯から届いた記録",
+        "title": "3:14のファイル（第1編）：つながらないはずの電話の記録",
         "category": "ノート",
-        "summary": "2024年3月、見知らぬ人から Samsung GT-S3850 を買った。Wi-Fiは搭載されていない。それなのに、何かを送ってくる。ここまで書き留めたことを、順番どおりに。説明できない部分もそのまま。"
+        "summary": "2024年3月、知らない人からサムスンGT-S3850を買った。Wi-Fiはないのに、それでも何かが届く。説明できないところも残したまま、書きとめてきたことをここに置く。"
       },
       "zh-TW": {
-        "title": "3:14檔案（上篇）：一支不該上網的手機",
+        "title": "3:14檔案（第1篇）：不該上線的手機",
         "category": "筆記",
-        "summary": "2024年3月。雨。車站外。我向一個陌生人買了Samsung GT-S3850。它沒有Wi-Fi。它一直傳來些什麼。以下是我寫下的一切。照順序。解釋不了的，留著。"
+        "summary": "2024年3月，我向一個陌生人買了一支三星GT-S3850。它沒有Wi-Fi，卻還是不斷送來一些東西。我把一路記下的事放在這裡，解釋不了的部分也原樣保留。"
       }
     }
   },
