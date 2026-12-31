@@ -449,6 +449,26 @@
         let current = null;   // { path, name, type: 'youtube' | 'audio' | 'midi' }
         let playing = false;
         let trackCount = 0;
+        let loadedMidiPath = null;   // dropdown/URL track already parsed into the synthesizer
+        let midiLoadSeq = 0;         // ignores stale loads after the user switched tracks
+
+        /* WebAudioTinySynth.loadMIDIUrl() is fire-and-forget (no callback, playMIDI() is a no-op
+           until a song is parsed), so fetch the file ourselves and parse it with loadMIDI(). */
+        async function loadMidiInto(url) {
+            const seq = ++midiLoadSeq;
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const buffer = await res.arrayBuffer();
+            if (seq !== midiLoadSeq) return false;      // a newer track was selected meanwhile
+            synth.loadMIDI(buffer);
+            loadedMidiPath = url;
+            return true;
+        }
+
+        function midiFailed(name) {
+            playing = false; setSpin(false);
+            say('bgm.loadFailed', { name });
+        }
 
         /* ---- YouTube state ---- */
         let playlist = null;        // config from bgm/playlist.json
@@ -664,8 +684,16 @@
             const text = trackNames[value] || select.options[select.selectedIndex].text.replace(/^[♪♫▶]\s*/, '');
             current = { path, type, name: text };
             if (type === 'midi' && !synth) { say('bgm.midiUnsupported'); return; }
-            if (type === 'audio') audio.src = path;
-            say(type === 'midi' ? 'bgm.readyMidi' : 'bgm.ready', { name: current.name });
+            if (type === 'audio') {
+                audio.src = path;
+                say('bgm.ready', { name: current.name });
+                return;
+            }
+            if (loadedMidiPath === path) { say('bgm.readyMidi', { name: current.name }); return; }
+            say('bgm.loading', { name: current.name });
+            loadMidiInto(path).then((ok) => {
+                if (ok && current && current.path === path) say('bgm.readyMidi', { name: current.name });
+            }).catch(() => midiFailed(current ? current.name : path));
         }
 
         function play() {
@@ -681,11 +709,11 @@
                 }).catch(() => say('bgm.loadFailed', { name: current.name }));
             } else if (synth) {
                 const start = () => { synth.playMIDI(); playing = true; setSpin(true); say('bgm.playingMidi', { name: current.name }); };
-                if (synth.playMIDI && synth.loadMIDIUrl) {
-                    synth.loadMIDIUrl(current.path, start);
-                } else {
-                    start();
-                }
+                const path = current.path;
+                if (loadedMidiPath === path) { start(); return; }
+                say('bgm.loading', { name: current.name });
+                loadMidiInto(path).then((ok) => { if (ok && current && current.path === path) start(); })
+                    .catch(() => midiFailed(current.name));
             } else {
                 say('bgm.midiUnsupported');
             }
@@ -737,7 +765,9 @@
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     try {
+                        midiLoadSeq++;
                         synth.loadMIDI(e.target.result);
+                        loadedMidiPath = current.path;
                         say('bgm.readyMidi', { name: current.name });
                         play();
                     } catch (err) {
@@ -761,8 +791,9 @@
             current = { path: url, name: url.substring(url.lastIndexOf('/') + 1) || 'Remote Track', type: isMidiName(url) ? 'midi' : 'audio' };
             if (current.type === 'midi') {
                 if (!synth) { say('bgm.midiUnsupported'); return; }
-                synth.loadMIDIUrl(url, () => play());
-                say('bgm.readyMidi', { name: current.name });
+                say('bgm.loading', { name: current.name });
+                loadMidiInto(url).then((ok) => { if (ok && current && current.path === url) { say('bgm.readyMidi', { name: current.name }); play(); } })
+                    .catch(() => midiFailed(current.name));
             } else {
                 audio.src = url;
                 say('bgm.ready', { name: current.name });
