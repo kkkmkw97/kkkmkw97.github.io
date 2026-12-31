@@ -1,0 +1,34 @@
+/* ============================================================================
+   Backed up mobile / responsive adaptation (removed on request).
+   Source: css/style.css. To restore, paste the rules below back into style.css
+   (the @media block was the last section of the file).
+   ============================================================================ */
+
+/* Fluid images (scaled down to their container on narrow screens) */
+img {
+    max-width: 100%;
+}
+
+
+/* Responsive one-column layout below 1000px (sidebar stacks under the main column) */
+/* -------------------- Responsive -------------------- */
+@media (max-width: 1000px) {
+    .layout-table,
+    .main-wrapper,
+    .main-wrapper-wide,
+    .main-wrapper-narrow {
+        width: 95% !important;
+    }
+    .layout-table td {
+        display: block;
+        width: 100% !important;
+        padding-left: 0 !important;
+    }
+    .retro-nav-link {
+        font-size: 12px;
+        padding: 2px 4px;
+    }
+    .konsole {
+        width: 95%;
+    }
+}

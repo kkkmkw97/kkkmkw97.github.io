@@ -1,0 +1,31 @@
+Backed up mobile adaptation snippets (removed on request)
+=========================================================
+
+1. Viewport meta tag - was present in <head> of every page:
+   index.html
+   articles.html
+   article.html
+   about.html
+   contact.html
+   links.html
+   sitemap.html
+   404.html
+   admin.html
+
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   Without it, mobile browsers render the page at a 980px virtual viewport,
+   i.e. the fixed desktop layout scaled down (classic retro behaviour).
+
+2. about.html - desktop screenshot image was allowed to shrink fluidly:
+
+   <img src="./media/my_desktop.bmp" width="640" height="469" alt="My desktop"
+        style="border: 1px solid #b266ff; max-width: 100%; height: auto; image-rendering: auto;">
+
+   Now: style="border: 1px solid #b266ff;"  (fixed 640x469).
+
+3. js/app.js - YouTube player var for inline playback on iPhones:
+
+   playerVars: { ..., loop: 1, playsinline: 1 }
+
+   Now: playsinline removed (no effect on desktop).

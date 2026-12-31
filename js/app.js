@@ -516,8 +516,7 @@
                     autoplay: autoplay ? 1 : 0,
                     controls: 1,
                     rel: 0,
-                    loop: 1,
-                    playsinline: 1
+                    loop: 1
                 },
                 events: {
                     onReady: (event) => {

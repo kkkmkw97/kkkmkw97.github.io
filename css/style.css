@@ -39,10 +39,6 @@ a:hover {
     background-color: #330033;
 }
 
-img {
-    max-width: 100%;
-}
-
 ::selection {
     background: #ff3385;
     color: #ffffff;
@@ -1278,25 +1274,3 @@ textarea:focus {
 .mt-10 { margin-top: 10px; }
 .mt-15 { margin-top: 15px; }
 .mb-10 { margin-bottom: 10px; }
-
-/* -------------------- Responsive -------------------- */
-@media (max-width: 1000px) {
-    .layout-table,
-    .main-wrapper,
-    .main-wrapper-wide,
-    .main-wrapper-narrow {
-        width: 95% !important;
-    }
-    .layout-table td {
-        display: block;
-        width: 100% !important;
-        padding-left: 0 !important;
-    }
-    .retro-nav-link {
-        font-size: 12px;
-        padding: 2px 4px;
-    }
-    .konsole {
-        width: 95%;
-    }
-}

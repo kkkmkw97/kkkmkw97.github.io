@@ -3,6 +3,9 @@
 Personal web sanctuary in a 2008 Web 1.0 style — discrete mathematics, algorithms and C++ notes.
 Default language is **English**, with **日本語** and **繁體中文** available from the language switcher in the top bar.
 
+The layout is desktop-only on purpose: a fixed 980px table layout like the original, with no
+responsive/mobile rules (the removed responsive CSS and viewport snippets are kept in `_archived/`).
+
 ## Run locally (Python + Apache)
 
 ```bash
@@ -101,7 +104,8 @@ writes these files, updates the index and regenerates `rss.xml` for you.
 ├── data/                 Runtime: admin.json, messages.json, counter.txt
 ├── bgm/                  Audio / MIDI tracks + playlist.json (YouTube playlist)
 ├── badges/               88x31 GIF badge pool (random picks on Links / About / Contact)
-└── vectorImages/         Site icon and retro cursor
+├── vectorImages/         Site icon and retro cursor
+├── _archived/            Removed mobile/responsive adaptation, kept for reference
 ```
 
 ## API overview
