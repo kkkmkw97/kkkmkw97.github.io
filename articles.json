@@ -1,5 +1,32 @@
 [
   {
+    "id": "the-314-files",
+    "title": "The 3:14 Files (part 1): notes from a phone that shouldn't be online",
+    "date": "2026-12-31",
+    "category": "Notes",
+    "tags": [
+      "Sanctuary",
+      "Corby II",
+      "3:14",
+      "ARG"
+    ],
+    "summary": "In March 2024 I bought a Samsung GT-S3850 from a stranger. It has no Wi-Fi. It has been sending things anyway. This is everything I have written down so far, in order, with the parts I can't explain left in.",
+    "type": "markdown",
+    "file": "content/the-314-files.md",
+    "i18n": {
+      "ja": {
+        "title": "3:14のファイル（前編）：ネットに繋がっていないはずの携帯から届いた記録",
+        "category": "ノート",
+        "summary": "2024年3月、見知らぬ人から Samsung GT-S3850 を買った。Wi-Fiは搭載されていない。それなのに、何かを送ってくる。ここまで書き留めたことを、順番どおりに。説明できない部分もそのまま。"
+      },
+      "zh-TW": {
+        "title": "3:14 檔案（上篇）：來自一支不該上網的手機的紀錄",
+        "category": "筆記",
+        "summary": "2024 年 3 月，我向一個陌生人買了一支 Samsung GT-S3850。它沒有 Wi-Fi，卻一直傳來些什麼。這是目前為止我寫下的一切，按順序排列，無法解釋的部分也原封不動地留著。"
+      }
+    }
+  },
+  {
     "id": "fibonacci-matrix",
     "title": "Matrix Exponentiation and Linear Recurrences",
     "date": "2026-08-20",
