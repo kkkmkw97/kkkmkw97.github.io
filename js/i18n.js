@@ -34,7 +34,7 @@
             'nav.links': '[ LINKS ]',
             'nav.admin': '[ ADMIN STUDIO ]',
 
-            'marquee.main': '★*ﾟ*☆*ﾟ*★ Welcome to kkkmkw97\'s personal web sanctuary! Since 2008.03.14 ★ NOW: discrete mathematics & competitive programming ★ No recurrence is unsolvable…☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★',
+            'marquee.main': '★*ﾟ*☆*ﾟ*★ Welcome to kkkmkw97\'s personal web sanctuary! Since 2024.03.14 ★ NOW: discrete mathematics & competitive programming ★ No recurrence is unsolvable…☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★',
             'marquee.sub': '[SYSTEM NOTICE] Hosted on {server}',
 
             'title.home': '†*:.｡. kkkmkw97\'s web sanctuary .｡.:*†',
@@ -49,7 +49,7 @@
 
             'footer.quote': '† Waiting for you at the boundary between darkness and mathematics. Reality is just a bad trip †',
             'footer.server': '✦ Best viewed with Internet Explorer 6.0 at 1024x768 resolution • Hosted on {server} ✦',
-            'footer.copyright': 'Copyright (c) 2008–{year} kkkmkw97. All rights reserved.',
+            'footer.copyright': 'Copyright (c) 2024–{year} kkkmkw97. All rights reserved.',
             'footer.sitemap': 'Site Map',
             'footer.links': 'Links',
             'footer.rss': 'RSS',
@@ -75,7 +75,7 @@
             'profile.mottoValue': 'The spacious, mysterious, and adorable Internet, is the permanent home for me.',
 
             'counter.header': '★ WEB COUNTER ★',
-            'counter.since': 'SINCE 2008.03.14',
+            'counter.since': 'SINCE 2024.03.14',
             'counter.kiriban': 'Hit a round number? Tell the guestbook!',
             'counter.loading': '……',
             'counter.syncing': '>> Syncing counter…',
@@ -189,11 +189,12 @@
             'about.profile.locationValue': 'The boundary of cyberspace / a late-night terminal emulator',
             'about.history.header': '■ Site chronology',
             'about.history': [
-                { date: '2008.03.14', text: 'Site opened as a personal web sanctuary.' },
-                { date: '2012.06.01', text: 'Algorithms & competitive programming section added. Counter passed 1,000 hits.' },
-                { date: '2018.11.20', text: 'Started publishing mathematics notes (generating functions, Fibonacci matrix power).' },
-                { date: '2026.03.14', text: 'C++ memory management article published. 18th anniversary.' },
-                { date: '2026.12.30', text: 'Site rebuilt as kkkmkw97.github.io — English by default, with Japanese and Traditional Chinese.' }
+                { date: '2024.03.14', text: 'The sanctuary opens on Pi Day with nothing but a simple option menu. The design is borrowed from 2008 - the year the webmaster was born.' },
+                { date: '2024.06.01', text: 'A hit counter appears in the sidebar. It reads 1,337 before anyone has visited.' },
+                { date: '2025.03.14', text: 'First mathematics notes: generating functions and matrix exponentiation, written after 2 a.m. and never proofread by daylight.' },
+                { date: '2025.11.20', text: 'The BGM player starts on its own at 3:14 in the morning. It has not been switched off since.' },
+                { date: '2026.03.14', text: 'C++ memory management article published. The webmaster claims the smart pointers were already there.' },
+                { date: '2026.12.30', text: 'Rebuilt as kkkmkw97.github.io: English by default, with Japanese and Traditional Chinese beside it. The 2024 option menu is still here, somewhere.' }
             ],
             'about.link.header': '■ Link policy & banner',
             'about.link.freeTitle': 'Linking',
@@ -300,7 +301,7 @@
             'sitemap.info.admin': 'Webmaster',
             'sitemap.info.adminValue': 'kkkmkw97',
             'sitemap.info.since': 'Opened',
-            'sitemap.info.sinceValue': '2008.03.14',
+            'sitemap.info.sinceValue': '2024.03.14',
             'sitemap.info.server': 'Server',
             'sitemap.info.serverValue': '{server}',
             'sitemap.info.langs': 'Languages',
@@ -428,7 +429,7 @@
             'nav.links': '[ LINKS ]',
             'nav.admin': '[ ADMIN STUDIO ]',
 
-            'marquee.main': '★*ﾟ*☆*ﾟ*★ ようこそ kkkmkw97の個人電脳結界へ！Since 2008.03.14 ★ NOW主攻：離散数学＆アルゴリズム競技 ★ 解けない漸化式はない…☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★',
+            'marquee.main': '★*ﾟ*☆*ﾟ*★ ようこそ kkkmkw97の個人電脳結界へ！Since 2024.03.14 ★ NOW主攻：離散数学＆アルゴリズム競技 ★ 解けない漸化式はない…☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★',
             'marquee.sub': '[SYSTEM NOTICE] {server} 托管中',
 
             'title.home': '†*:.｡. kkkmkw97の電脳結界 .｡.:*†',
@@ -443,7 +444,7 @@
 
             'footer.quote': '† 闇と数学の境界線で待ってるよ。現実はただのバッドトリップ †',
             'footer.server': '✦ Internet Explorer 6.0 ・ 1024x768 推奨 • {server} で稼働中 ✦',
-            'footer.copyright': 'Copyright (c) 2008–{year} kkkmkw97. All rights reserved.',
+            'footer.copyright': 'Copyright (c) 2024–{year} kkkmkw97. All rights reserved.',
             'footer.sitemap': 'サイトマップ',
             'footer.links': 'リンク集',
             'footer.rss': 'RSS',
@@ -468,7 +469,7 @@
             'profile.mottoValue': '広大で、神秘的で、愛すべきインターネットは、私の永遠の居場所だ。',
 
             'counter.header': '★ WEB COUNTER ★',
-            'counter.since': 'SINCE 2008.03.14',
+            'counter.since': 'SINCE 2024.03.14',
             'counter.kiriban': 'キリ番を踏んだら掲示板へ！',
             'counter.loading': '……',
             'counter.syncing': '>> カウンター同期中…',
@@ -579,11 +580,12 @@
             'about.profile.locationValue': '電脳空間の境界線 / 深夜の端末エミュレータ',
             'about.history.header': '■ サイトの沿革',
             'about.history': [
-                { date: '2008.03.14', text: '個人Webサンクチュアリとして開設。' },
-                { date: '2012.06.01', text: 'アルゴリズム＆競技プログラミング解説コーナーを新設。キリ番1000突破。' },
-                { date: '2018.11.20', text: '数学ノート（母関数、フィボナッチ行列累乗）の公開開始。' },
-                { date: '2026.03.14', text: 'C++ メモリ管理の記事を執筆。開設18周年。' },
-                { date: '2026.12.30', text: 'kkkmkw97.github.io としてリビルド。日本語・繁體中文対応の多言語サイトに。' }
+                { date: '2024.03.14', text: '円周率の日に、シンプルなオプションメニューだけを携えて結界が開かれる。デザインは2008年——管理人が生まれた年のものを拝借した。' },
+                { date: '2024.06.01', text: 'サイドバーに訪問カウンターが現れる。誰も来ていないのに、表示は1,337だった。' },
+                { date: '2025.03.14', text: '最初の数学ノート：母関数と行列累乗。午前2時以降に書かれ、昼間に校正されたことはない。' },
+                { date: '2025.11.20', text: '午前3時14分、BGMプレイヤーがひとりでに鳴り始める。それ以来、止まったことがない。' },
+                { date: '2026.03.14', text: 'C++メモリ管理の記事を公開。管理人は「スマートポインタは最初からそこにあった」と主張している。' },
+                { date: '2026.12.30', text: 'kkkmkw97.github.io として再構築。英語を標準に、日本語と繁體中文を並べる。2024年のオプションメニューは、今もどこかにいる。' }
             ],
             'about.link.header': '■ リンク規約＆バナー',
             'about.link.freeTitle': 'リンクについて',
@@ -671,7 +673,7 @@
             'sitemap.info.admin': '管理人',
             'sitemap.info.adminValue': 'kkkmkw97',
             'sitemap.info.since': '開設日',
-            'sitemap.info.sinceValue': '2008.03.14',
+            'sitemap.info.sinceValue': '2024.03.14',
             'sitemap.info.server': 'サーバー',
             'sitemap.info.serverValue': '{server}',
             'sitemap.info.langs': '言語',
@@ -804,7 +806,7 @@
             'nav.links': '[ LINKS ]',
             'nav.admin': '[ ADMIN STUDIO ]',
 
-            'marquee.main': '★*ﾟ*☆*ﾟ*★ 歡迎來到 kkkmkw97的個人電腦結界！Since 2008.03.14 ★ NOW主攻：離散數學＆演算法競賽 ★ 沒有解不開的遞迴式…☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★',
+            'marquee.main': '★*ﾟ*☆*ﾟ*★ 歡迎來到 kkkmkw97的個人電腦結界！Since 2024.03.14 ★ NOW主攻：離散數學＆演算法競賽 ★ 沒有解不開的遞迴式…☆ (*/ω＼*) ★*ﾟ*☆*ﾟ*★',
             'marquee.sub': '[SYSTEM NOTICE] {server} 托管中',
 
             'title.home': '†*:.｡. kkkmkw97的電腦結界 .｡.:*†',
@@ -819,7 +821,7 @@
 
             'footer.quote': '† 在黑暗與數學的交界線上等著你。現實不過是一場壞旅程 †',
             'footer.server': '✦ 建議使用 Internet Explorer 6.0 ・ 1024x768 • 由 {server} 托管 ✦',
-            'footer.copyright': 'Copyright (c) 2008–{year} kkkmkw97. All rights reserved.',
+            'footer.copyright': 'Copyright (c) 2024–{year} kkkmkw97. All rights reserved.',
             'footer.sitemap': '網站地圖',
             'footer.links': '連結集',
             'footer.rss': 'RSS',
@@ -844,7 +846,7 @@
             'profile.mottoValue': '寬廣、神秘又可愛的網際網路，是我永遠的家。',
 
             'counter.header': '★ WEB COUNTER ★',
-            'counter.since': 'SINCE 2008.03.14',
+            'counter.since': 'SINCE 2024.03.14',
             'counter.kiriban': '踩到整數番請到連絡板留言！',
             'counter.loading': '……',
             'counter.syncing': '>> 正在同步計數器…',
@@ -955,11 +957,12 @@
             'about.profile.locationValue': '電腦空間的交界線 / 深夜的終端機模擬器',
             'about.history.header': '■ 網站沿革',
             'about.history': [
-                { date: '2008.03.14', text: '網站開設，作為個人的網路聖域。' },
-                { date: '2012.06.01', text: '新增演算法＆程式設計競賽解說專欄。計數器突破 1000。' },
-                { date: '2018.11.20', text: '開始公開數學筆記（生成函數、費波那契矩陣冪）。' },
-                { date: '2026.03.14', text: '撰寫 C++ 記憶體管理文章。開站 18 週年。' },
-                { date: '2026.12.30', text: '以 kkkmkw97.github.io 重新打造，成為支援日語與繁體中文的多語網站。' }
+                { date: '2024.03.14', text: '圓周率日，結界開啟，只有一個簡單的選單。設計是從2008年——站長出生的那一年——借來的。' },
+                { date: '2024.06.01', text: '側欄出現了訪客計數器。還沒有任何人來過，數字卻已經是1,337。' },
+                { date: '2025.03.14', text: '第一篇數學筆記：生成函數與矩陣快速冪。凌晨兩點後寫成，從未在白天校對過。' },
+                { date: '2025.11.20', text: '凌晨3點14分，BGM 播放器自己響了起來。從那之後就沒有停過。' },
+                { date: '2026.03.14', text: '發表 C++ 記憶體管理文章。站長堅稱那些智慧指標本來就在那裡。' },
+                { date: '2026.12.30', text: '以 kkkmkw97.github.io 重新打造：英文為主，旁邊配上日文與繁體中文。2024年的那個選單，如今仍在某處。' }
             ],
             'about.link.header': '■ 連結規約＆橫幅',
             'about.link.freeTitle': '關於連結',
@@ -1047,7 +1050,7 @@
             'sitemap.info.admin': '站長',
             'sitemap.info.adminValue': 'kkkmkw97',
             'sitemap.info.since': '開站日',
-            'sitemap.info.sinceValue': '2008.03.14',
+            'sitemap.info.sinceValue': '2024.03.14',
             'sitemap.info.server': '伺服器',
             'sitemap.info.serverValue': '{server}',
             'sitemap.info.langs': '語言',
