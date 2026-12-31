@@ -72,7 +72,7 @@
             'profile.focus': 'Focus',
             'profile.focusValue': 'Discrete mathematics · combinatorics',
             'profile.motto': 'Motto',
-            'profile.mottoValue': 'No recurrence is unsolvable.',
+            'profile.mottoValue': 'The spacious, mysterious, and adorable Internet, is the permanent home of me.',
 
             'counter.header': '★ WEB COUNTER ★',
             'counter.since': 'SINCE 2008.03.14',
@@ -465,7 +465,7 @@
             'profile.focus': '専攻',
             'profile.focusValue': '離散数学 · 組合せ数学',
             'profile.motto': '好きな言葉',
-            'profile.mottoValue': '解けない漸化式はない。',
+            'profile.mottoValue': '広大で、神秘的で、愛すべきインターネットは、私の永遠の居場所だ。',
 
             'counter.header': '★ WEB COUNTER ★',
             'counter.since': 'SINCE 2008.03.14',
@@ -841,7 +841,7 @@
             'profile.focus': '專攻',
             'profile.focusValue': '離散數學 · 組合數學',
             'profile.motto': '座右銘',
-            'profile.mottoValue': '沒有解不開的遞迴式。',
+            'profile.mottoValue': '寬廣、神秘又可愛的網際網路，是我永遠的家。',
 
             'counter.header': '★ WEB COUNTER ★',
             'counter.since': 'SINCE 2008.03.14',
