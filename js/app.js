@@ -457,7 +457,20 @@
         let ytBlocked = false;
         let ytTimer = null;
 
-        const say = (key, params) => { display.textContent = t(key, params); };
+        /* Screen text: short strings are printed, long ones scroll in a <marquee>. */
+        const say = (key, params) => {
+            const text = t(key, params);
+            if (text.length > 32) {
+                display.innerHTML = '<marquee behavior="scroll" scrollamount="3" scrolldelay="60">' + escapeHtml(text) + '</marquee>';
+            } else {
+                display.textContent = text;
+            }
+        };
+        const shorten = (name, max) => {
+            const str = String(name || '');
+            return str.length > max ? str.slice(0, max - 1).replace(/\s+$/, '') + '\u2026' : str;
+        };
+        const trackNames = {};   // option value -> full display name
         const setSpin = (on) => { if (cd) cd.style.opacity = on ? '1.0' : '0.4'; };
 
         function reset(statusKey, params) {
@@ -487,16 +500,29 @@
         }
 
         /* ---- YouTube source ---- */
+        /* Start the playlist again if playVideo() did not take (e.g. after autoplay was blocked). */
+        function ytKick() {
+            if (!yt || !ytReady) return;
+            try { yt.playVideo(); } catch (e) { return; }
+            setTimeout(() => {
+                if (!yt || !ytReady || !current || current.type !== 'youtube') return;
+                const st = yt.getPlayerState();
+                if (st !== 1 && st !== 3) {            // not PLAYING / BUFFERING
+                    try { yt.loadPlaylist({ listType: 'playlist', list: playlist.playlistId }); } catch (e) { /* ignore */ }
+                }
+            }, 1500);
+        }
+
         async function ensureYouTube(autoplay) {
             const host = els.ytPlayer;
             if (!host) { say('bgm.youtubeUnavailable'); return; }
+            host.style.display = 'block';
             if (yt && ytReady) {
-                host.style.display = 'block';
-                if (autoplay) yt.playVideo();
+                if (autoplay) ytKick();
                 return;
             }
+            if (yt && typeof yt.destroy === 'function') { try { yt.destroy(); } catch (e) { /* ignore */ } }
             host.innerHTML = '<div id="ytPlayerInner"></div>';
-            host.style.display = 'block';
             say('bgm.youtubeLoading', { name: playlist.title || 'YouTube' });
             let YT;
             try {
@@ -522,7 +548,7 @@
                     onReady: (event) => {
                         ytReady = true;
                         if (typeof yt.setVolume === 'function') yt.setVolume(els.vol.value);
-                        if (autoplay) event.target.playVideo();
+                        if (autoplay) ytKick();
                     },
                     onStateChange: (event) => {
                         const S = YT.PlayerState;
@@ -550,8 +576,9 @@
 
         function hideYouTube() {
             stopYtTimer();
-            if (yt && ytReady && typeof yt.stopVideo === 'function') {
-                try { yt.stopVideo(); } catch (e) { /* ignore */ }
+            /* Pause rather than stop: the playlist stays loaded, so re-entering YouTube mode can resume. */
+            if (yt && ytReady) {
+                try { yt.pauseVideo(); } catch (e) { /* ignore */ }
             }
             if (els.ytPlayer) els.ytPlayer.style.display = 'none';
         }
@@ -564,7 +591,9 @@
             playlist = await loadPlaylistConfig();
             let html = '';
             if (playlist && playlist.playlistId) {
-                html += `<option value="youtube|${escapeHtml(playlist.playlistId)}">▶ ${escapeHtml(playlist.title || 'YouTube playlist')} (YouTube)</option>`;
+                const ytValue = 'youtube|' + playlist.playlistId;
+                trackNames[ytValue] = (playlist.title || 'YouTube playlist') + ' (YouTube)';
+                html += `<option value="${escapeHtml(ytValue)}">▶ ${escapeHtml(shorten(playlist.title || 'YouTube playlist', 26))} (YouTube)</option>`;
             }
             let localCount = 0;
             let serverOk = await probeBackend();
@@ -576,9 +605,11 @@
             localCount = files.length;
             trackCount = localCount;
             if (files.length) {
-                html += `<option value="">${escapeHtml(t('bgm.select'))}</option>` + files.map(f =>
-                    `<option value="${escapeHtml(f.path)}|${escapeHtml(f.type)}">${f.type === 'midi' ? '♫' : '♪'} ${escapeHtml(f.display)}</option>`
-                ).join('');
+                html += `<option value="">${escapeHtml(t('bgm.select'))}</option>` + files.map(f => {
+                    const value = `${f.path}|${f.type}`;
+                    trackNames[value] = f.display;
+                    return `<option value="${escapeHtml(value)}">${f.type === 'midi' ? '♫' : '♪'} ${escapeHtml(shorten(f.display, 30))}</option>`;
+                }).join('');
             } else {
                 html += `<option value="">${escapeHtml(t('bgm.select'))}</option>`;
             }
@@ -622,14 +653,15 @@
             stopAll();
             if (!value) { current = null; return; }
             const [path, type] = value.split('|');
-            if (type === 'youtube') {
+            // YouTube option value is "youtube|<playlistId>" -> the marker is the FIRST part.
+            if (path === 'youtube') {
                 if (!playlist || !playlist.playlistId) { say('bgm.youtubeNoId'); return; }
                 current = { path: playlist.url || '', name: playlist.title || 'YouTube playlist', type: 'youtube' };
                 say('bgm.ready', { name: current.name });
                 ensureYouTube(true);
                 return;
             }
-            const text = select.options[select.selectedIndex].text.replace(/^[♪♫▶]\s*/, '');
+            const text = trackNames[value] || select.options[select.selectedIndex].text.replace(/^[♪♫▶]\s*/, '');
             current = { path, type, name: text };
             if (type === 'midi' && !synth) { say('bgm.midiUnsupported'); return; }
             if (type === 'audio') audio.src = path;
@@ -640,6 +672,7 @@
             if (!current) { reset('bgm.stopped'); return; }
             if (current.type === 'youtube') {
                 ensureYouTube(true);
+                ytKick();
                 return;
             }
             if (current.type === 'audio') {

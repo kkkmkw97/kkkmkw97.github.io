@@ -146,6 +146,11 @@ a:hover {
     border-collapse: collapse;
 }
 
+/* Fixed column widths: long strings (track names, selects) can never widen the sidebar */
+.layout-table.layout-fixed {
+    table-layout: fixed;
+}
+
 .main-wrapper {
     width: 860px;
     margin: 20px auto;
@@ -438,6 +443,12 @@ a:hover {
     margin-bottom: 6px;
     overflow: hidden;
     white-space: nowrap;
+}
+
+/* Long track names scroll across the screen instead of widening the box */
+.winamp-screen marquee {
+    display: block;
+    width: 100%;
 }
 
 .winamp-cd-row {
