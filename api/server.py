@@ -524,7 +524,7 @@ def rebuild_rss(articles: list | None = None) -> None:
         f"    <lastBuildDate>{last_build}</lastBuildDate>\n"
         '    <atom:link href="./rss.xml" rel="self" type="application/rss+xml" />\n'
         '    <image>\n'
-        '      <url>./vectorImages/kkkmkw97-blog-icon.svg</url>\n'
+        '      <url>./media/logo.gif</url>\n'
         f"      <title>{xml_escape(SITE_TITLE)}</title>\n"
         '      <link>./</link>\n'
         "    </image>\n\n" + "\n\n".join(items) + "\n  </channel>\n</rss>\n"

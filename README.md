@@ -104,7 +104,8 @@ writes these files, updates the index and regenerates `rss.xml` for you.
 ├── data/                 Runtime: admin.json, messages.json, counter.txt
 ├── bgm/                  Audio / MIDI tracks + playlist.json (YouTube playlist)
 ├── badges/               88x31 GIF badge pool (random picks on Links / About / Contact)
-├── vectorImages/         Site icon and retro cursor
+├── media/                Site logo (logo.gif) and desktop screenshot
+├── vectorImages/         Retro cursor (and the original icon, no longer used)
 ├── _archived/            Removed mobile/responsive adaptation, kept for reference
 ```
 
