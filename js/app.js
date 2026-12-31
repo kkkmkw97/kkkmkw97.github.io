@@ -476,6 +476,7 @@
         let ytReady = false;
         let ytBlocked = false;
         let ytTimer = null;
+        let midiTimer = null;
 
         /* Screen text: short strings are printed, long ones scroll in a <marquee>. */
         const say = (key, params) => {
@@ -495,6 +496,7 @@
 
         function reset(statusKey, params) {
             playing = false;
+            stopMidiTimer();
             setSpin(false);
             if (time) time.textContent = '00:00 / 00:00';
             say(statusKey, params);
@@ -507,6 +509,36 @@
 
         function stopYtTimer() {
             if (ytTimer) { clearInterval(ytTimer); ytTimer = null; }
+        }
+
+        /* MIDI position: WebAudioTinySynth counts ticks; convert to seconds with the song's tempo/timebase. */
+        function midiStatus() {
+            if (!synth || !synth.song) return null;
+            if (typeof synth.getPlayStatus === 'function') return synth.getPlayStatus();
+            return { play: synth.playing, maxTick: synth.maxTick, curTick: synth.playTick };
+        }
+
+        function midiSeconds(tick) {
+            const song = synth.song || {};
+            return Math.max(0, Math.round((tick || 0) * 4 * 60 / (song.timebase || 480) / (song.tempo || 120)));
+        }
+
+        function stopMidiTimer() {
+            if (midiTimer) { clearInterval(midiTimer); midiTimer = null; }
+        }
+
+        function startMidiTimer() {
+            stopMidiTimer();
+            midiTimer = setInterval(() => {
+                if (!current || current.type !== 'midi') { stopMidiTimer(); return; }
+                const st = midiStatus();
+                if (!st) return;
+                if (st.play) {
+                    if (time) time.textContent = fmt(midiSeconds(st.curTick)) + ' / ' + fmt(midiSeconds(st.maxTick));
+                } else if (playing) {
+                    reset('bgm.stopped');            // the synthesizer reached the end by itself
+                }
+            }, 500);
         }
 
         function startYtTimer() {
@@ -708,7 +740,7 @@
                     playing = true; setSpin(true); say('bgm.playing', { name: current.name });
                 }).catch(() => say('bgm.loadFailed', { name: current.name }));
             } else if (synth) {
-                const start = () => { synth.playMIDI(); playing = true; setSpin(true); say('bgm.playingMidi', { name: current.name }); };
+                const start = () => { synth.playMIDI(); playing = true; setSpin(true); say('bgm.playingMidi', { name: current.name }); startMidiTimer(); };
                 const path = current.path;
                 if (loadedMidiPath === path) { start(); return; }
                 say('bgm.loading', { name: current.name });
@@ -727,6 +759,7 @@
             }
             if (current.type === 'audio') audio.pause();
             else if (synth) synth.stopMIDI();
+            stopMidiTimer();
             playing = false; setSpin(false); say('bgm.paused', { name: current.name });
         }
 
